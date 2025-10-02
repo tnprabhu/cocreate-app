@@ -1,87 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>CoCreate — Lesson 1 (Mobile Safe)</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CoCreate — Outcome-First AI (30 Lessons)</title>
 
-  <!-- ===== SECTION: Styles (Global + iOS patches) ===== -->
-  <style>
-    :root{
-      --bg:#0b1222; --panel:#0e1530; --card:#111b3a; --text:#e7e8ea; --muted:#a7b0c0;
-      --brand:#22c55e; --accent:#38bdf8; --border:#1f2a4a; --ok:#10b981; --err:#ef4444; --warn:#f59e0b;
-      --r:16px; --shadow:0 12px 30px rgba(0,0,0,.35);
-    }
-    html,body{height:100%}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font:14px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    .wrap{max-width:1000px;margin:0 auto;padding:18px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:12px 0}
-    header{position:sticky;top:0;z-index:10;background:#0b1222cc;backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
-    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .spacer{flex:1}
-    .logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.2px}
-    .logo-badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--accent));color:#06121a;font-weight:900}
-    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted)}
-    input,textarea,button{font:inherit}
-    input,textarea{width:100%;background:#0e1733;color:var(--text);border:1px solid var(--border);padding:10px;border-radius:12px}
-    textarea{min-height:96px;resize:vertical}
-    button{background:#0e1733;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}
-    .primary{background:linear-gradient(135deg,var(--brand),#16a34a);border:none;font-weight:700}
-    .ghost{background:transparent}
-    .progress{height:10px;background:#0b1328;border:1px solid var(--border);border-radius:999px;overflow:hidden}
-    .progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%}
-    .view{display:none;animation:.35s fade ease}
-    .view.active{display:block}
-    @keyframes fade{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)}}
-    .bubble{background:#0e1733;border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.22)}
-    .bubble::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent));border-top-left-radius:14px;border-top-right-radius:14px;opacity:.55}
-    .you{background:#0d1838}
-    .nav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
-    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    .muted{color:var(--muted)}
-    .ok{color:var(--ok);font-weight:600}
-    .err{color:var(--err);font-weight:600}
-    .warn{color:var(--warn);font-weight:600}
-    #btn-next[disabled]{opacity:.5;cursor:not-allowed}
-    .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:#0e1733;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
-    .mono{white-space:pre-wrap;background:rgba(255,255,255,.03);padding:10px;border-radius:10px}
-    .center{text-align:center}
+<!-- ============ SECTION: Styles ============ -->
+<style>
+:root{
+  --bg:#0b1222; --panel:#0e1530; --card:#111b3a; --text:#e7e8ea; --muted:#a9b2c2;
+  --brand:#22c55e; --accent:#38bdf8; --border:#1f2a4a; --ok:#10b981; --err:#ef4444; --warn:#f59e0b;
+  --r:16px; --shadow:0 12px 30px rgba(0,0,0,.35);
+}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:12px 0}
+header{position:sticky;top:0;z-index:10;background:#0b1222cc;backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.2px}
+.logo-badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--accent));color:#06121a;font-weight:900}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.35px;color:var(--muted)}
+.muted{color:var(--muted)}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:#0e1733;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
+.mono{white-space:pre-wrap;background:rgba(255,255,255,.03);padding:10px;border-radius:10px}
+.center{text-align:center}
 
-    /* iOS/Safari radio alignment fixes */
-    .answers label{display:flex;align-items:center;gap:8px;margin:8px 0}
-    .answers input[type="radio"]{-webkit-appearance:radio;appearance:radio;width:16px;height:16px;margin:0;vertical-align:middle}
-    .answers span{flex:1;line-height:1.45;letter-spacing:.1px;text-align:left}
+input,textarea,button,select{font:inherit}
+input,textarea,select{width:100%;background:#0e1733;color:var(--text);border:1px solid var(--border);padding:10px;border-radius:12px}
+textarea{min-height:96px;resize:vertical}
+button{background:#0e1733;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}
+.primary{background:linear-gradient(135deg,var(--brand),#16a34a);border:none;font-weight:700}
+.ghost{background:transparent}
+.err{color:var(--err)} .ok{color:var(--ok);font-weight:600}
+.progress{height:10px;background:#0b1328;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%}
 
-    @media (max-width:420px){
-      .wrap{padding:14px}
-      .grid2{grid-template-columns:1fr}
-    }
-  </style>
+.view{display:none;animation:.35s fade ease} .view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+#btn-next[disabled]{opacity:.5;cursor:not-allowed}
+
+.answers label{display:flex;align-items:center;gap:8px;margin:8px 0}
+.answers input[type="radio"]{-webkit-appearance:radio;appearance:radio;width:16px;height:16px;margin:0;vertical-align:middle}
+.answers span{flex:1;line-height:1.45;letter-spacing:.1px;text-align:left}
+
+.badge{display:inline-flex;gap:6px;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:#0d1838}
+.xp{font-weight:700;color:#a6f3bd}
+
+/* confetti canvas overlay */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media (max-width:420px){ .wrap{padding:14px} .grid2{grid-template-columns:1fr} }
+</style>
 </head>
 <body>
 
-<!-- ===== SECTION: Header ===== -->
+<!-- ============ SECTION: Header ============ -->
 <header>
   <div class="wrap row">
     <div class="logo">
-      <div class="logo-badge" aria-label="CoCreate">CC</div>
+      <img id="logo-img" src="logo.png" alt="CoCreate" style="width:38px;height:38px;border-radius:12px;object-fit:cover;display:none"/>
+      <div class="logo-badge" id="logo-fallback" aria-label="CoCreate">CC</div>
       <div>CoCreate <span class="muted">• Outcome-First AI</span></div>
     </div>
     <div class="spacer"></div>
-    <div id="top-right" class="muted"></div>
+
+    <!-- Language switch + XP -->
+    <div class="row" style="gap:8px;align-items:center">
+      <div id="top-right" class="muted"></div>
+      <select id="lang-switch" aria-label="Language">
+        <option value="English">EN</option>
+        <option value="Hindi">HI</option>
+        <option value="Khmer">KM</option>
+      </select>
+      <span class="badge">⭐ XP: <span id="xp" class="xp">0</span></span>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ===== SECTION: Splash Screen ===== -->
+  <!-- ============ SECTION: Breadcrumbs ============ -->
+  <nav id="crumbs" class="row" style="gap:6px;align-items:center;margin:10px 0">
+    <a href="#" onclick="goto('splash');return false;" class="muted">Splash</a> ›
+    <a href="#" onclick="goto('register');return false;" class="muted">Register</a> ›
+    <a href="#" onclick="goto('home');return false;" class="muted">Home</a> ›
+    <a href="#" onclick="goto('lessons');return false;" class="muted">Lessons</a> ›
+    <a href="#" onclick="goto('lesson');return false;" class="muted">Lesson</a>
+    <span id="crumb-step" class="muted"></span>
+  </nav>
+
+  <!-- ============ SECTION: Splash ============ -->
   <section id="view-splash" class="view active">
     <div class="card center">
       <div class="logo" style="justify-content:center;margin-bottom:6px">
@@ -91,49 +106,86 @@
       <h2>Learn outcomes, not prompts.</h2>
       <p class="muted">Let AI do the heavy lifting while you focus on results.</p>
       <div class="nav" style="justify-content:center">
-        <button id="btn-start" class="primary">Get Started</button>
+        <button id="btn-start" class="primary" type="button" onclick="goto('register');return false;">Get Started</button>
+        <a id="link-start" class="ghost" href="#register" style="padding:10px 14px;border:1px solid var(--border);border-radius:12px">Open via Link ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== SECTION: Registration ===== -->
+  <!-- ============ SECTION: Registration (mandatory) ============ -->
   <section id="view-register" class="view">
     <div class="card">
       <h2>Let's personalize your journey</h2>
       <div class="grid2">
-        <div><label class="kicker">Your name</label><input id="reg-name" placeholder="e.g., Asha"/></div>
-        <div><label class="kicker">Preferred language</label>
-          <input id="reg-lang" placeholder="English / Khmer / Hindi"/>
+        <div>
+          <label class="kicker">Your name <span class="err">*</span></label>
+          <input id="reg-name" placeholder="e.g., Asha" required/>
         </div>
-        <div><label class="kicker">Industry</label>
-          <input id="reg-ind" placeholder="e.g., NGO, Education, Business/Insurance, Marketing, Social Work"/>
+        <div>
+          <label class="kicker">Preferred language <span class="err">*</span></label>
+          <select id="reg-lang" required>
+            <option value="">— Select —</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Khmer">Khmer (ខ្មែរ)</option>
+          </select>
+        </div>
+        <div>
+          <label class="kicker">Industry <span class="err">*</span></label>
+          <select id="reg-ind" required>
+            <option value="">— Select —</option>
+            <option>NGO</option>
+            <option>Education</option>
+            <option>Business/Insurance</option>
+            <option>Marketing</option>
+            <option>Social Work</option>
+            <option>Healthcare</option>
+            <option>Government</option>
+            <option>Other</option>
+          </select>
         </div>
       </div>
       <div class="nav"><button class="primary" onclick="saveRegistration()">Continue</button></div>
     </div>
   </section>
 
-  <!-- ===== SECTION: Home ===== -->
+  <!-- ============ SECTION: Home ============ -->
   <section id="view-home" class="view">
     <div class="card">
       <h2 id="home-greet">Hi!</h2>
       <div class="muted" id="home-meta"></div>
       <div class="progress" style="margin:10px 0"><span id="bar" style="width:0%"></span></div>
-      <div class="nav"><button class="primary" onclick="goto('lesson')">Start Lesson 1</button></div>
+      <div class="nav">
+        <button class="ghost" onclick="goto('lessons')">Browse Lessons</button>
+        <button class="primary" onclick="goto('lesson')">Start Lesson 1</button>
+      </div>
     </div>
   </section>
 
-  <!-- ===== SECTION: Lesson 1 Container ===== -->
+  <!-- ============ SECTION: Lessons Index (30 items) ============ -->
+  <section id="view-lessons" class="view">
+    <div class="card">
+      <h2>Lessons</h2>
+      <div id="lessons-list" class="grid2"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION: Lesson Player ============ -->
   <section id="view-lesson" class="view">
     <div class="card">
       <div class="row" style="align-items:center">
-        <span class="pill">💬 Communication</span>
+        <span class="pill" id="pill-track">💬 Communication</span>
         <div class="spacer"></div>
-        <span class="pill">Lesson 1</span>
+        <span class="pill" id="pill-lesson">Lesson</span>
       </div>
-      <h2 id="l1-title"></h2>
-      <div class="muted" id="l1-sub"></div>
-      <p id="l1-desc" class="muted"></p>
+      <h2 id="l-title"></h2>
+      <div class="muted" id="l-sub"></div>
+      <p id="l-desc" class="muted"></p>
+
+      <div class="nav" style="justify-content:flex-start;gap:8px">
+        <span class="badge">Industry: <span id="badge-ind"></span></span>
+        <span class="badge">Language: <span id="badge-lang"></span></span>
+      </div>
 
       <div id="steps"></div>
 
@@ -144,28 +196,49 @@
     </div>
   </section>
 
-  <!-- ===== SECTION: Celebration ===== -->
+  <!-- ============ SECTION: Celebration ============ -->
   <section id="view-done" class="view">
     <div class="card center">
       <div style="font-size:42px">🎉</div>
       <h2 id="done-title">Well done!</h2>
-      <p class="muted" id="done-msg">You've completed Lesson 1.</p>
+      <p class="muted" id="done-msg">You've completed the lesson.</p>
       <div class="nav" style="justify-content:center">
-        <button class="primary" onclick="goto('home')">Back to Home</button>
+        <button class="primary" onclick="goto('lessons')">Back to Lessons</button>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ===== SECTION: JavaScript (single block; iOS-safe) ===== -->
+<canvas id="confetti"></canvas>
+
+<!-- ============ SECTION: JavaScript ============ -->
 <script>
-/* ===== DATA: Lesson 1 ===== */
+/* ===================== DATA: L01 (inline) + directory ===================== */
+// L01 fully authored (EN + HI + KM core strings)
 var L1 = {
-  title:{ en:"Why Prompts Fail, Why Conversations Work" },
-  intro:{ en:"One magic prompt rarely works. Conversation adds context, constraints, and examples so results land right." },
-  desc:{  en:"In this lesson you’ll try a quick one-line prompt, then see how adding audience, tone, length, format, and platform improves results and reduces back-and-forths." },
-  promptTemplate:{ en:"Write a [length] [type] for [audience] in a [tone] tone, for [platform], in [language]." },
+  track:"Communication",
+  type:"thank-you",
+  title:{
+    en:"Why Prompts Fail, Why Conversations Work",
+    hi:"प्रॉम्प्ट क्यों चूकते हैं, बातचीत क्यों काम करती है",
+    km:"ហេតុអ្វី​ពាក្យ​បញ្ជា​បរាជ័យ តែការសន្ទនា​ដំណើរការ"
+  },
+  intro:{
+    en:"One magic prompt rarely works. Conversation adds context, constraints, and examples so results land right.",
+    hi:"एक जादुई प्रॉम्प्ट शायद ही काम करती है। बातचीत संदर्भ, सीमाएँ और उदाहरण जोड़ती है ताकि परिणाम सही बैठें।",
+    km:"ពាក្យ​បញ្ជា​មួយឯង​កម្រ​ដំណើរការ។ ការសន្ទនា​បន្ថែម​បរិបទ កំណត់ និង​ឧទាហរណ៍ ដើម្បី​ឲ្យលទ្ធផល​ត្រឹមត្រូវ។"
+  },
+  desc:{
+    en:"Try a quick one-line prompt, then see how adding audience, tone, length, format, and platform improves results and reduces iterations.",
+    hi:"एक छोटी पंक्ति से शुरू करें, फिर देखें कि श्रोता, टोन, लंबाई, फॉर्मेट और प्लेटफ़ॉर्म जोड़ने से परिणाम कैसे सुधरते हैं और चक्कर कम लगते हैं।",
+    km:"សាក​ល្បង​ពាក្យ​បញ្ជា​ខ្លីមួយ បន្ទាប់មក​បន្ថែម​ទស្សនិកជន សំលេង ប្រវែង ទ្រង់ទ្រាយ និងវេទិកា ដើម្បី​ធ្វើឲ្យលទ្ធផល​ប្រសើរឡើង។"
+  },
+  promptTemplate:{
+    en:"Write a [length] [type] for [audience] in a [tone] tone, for [platform], in [language].",
+    hi:"[platform] के लिए [audience] हेतु [tone] टोन में [length] [type] लिखें, भाषा [language]।",
+    km:"សរសេរ [length] [type] សម្រាប់ [audience] ជា​សំឡេង [tone] សម្រាប់ [platform] ជា​ភាសា [language]។"
+  },
   quizKC:[
     {id:"kc1", q:{en:"Co-creation works best when you…"}, opts:{en:["A) define the outcome","B) write a very long prompt","C) skip details"]}, key:"A"},
     {id:"kc2", q:{en:"In the restaurant analogy, you…"}, opts:{en:["A) order the soup (outcome)","B) teach the chef the recipe","C) cut the tomatoes yourself"]}, key:"A"}
@@ -177,100 +250,233 @@ var L1 = {
   ]
 };
 
-/* ===== STATE ===== */
+// Build 30-lesson directory (English unlocked). Content will hydrate from JSON.
+var LESSONS = Array.from({length:30}, (_,i)=>({
+  id:'L'+String(i+1).padStart(2,'0'),
+  track: (i<10?'Communication':i<20?'Imagery/Video':'Data/Automation'), // rough grouping
+  unlocked:true
+}));
+
+// Dynamic lesson data map; pre-seed L01
+var L_DATA = {
+  "L01": {
+    title: L1.title, intro: L1.intro, desc: L1.desc,
+    promptTemplate: L1.promptTemplate, quizKC: L1.quizKC, quizMain: L1.quizMain, type: L1.type, track: L1.track
+  }
+};
+
+// OPTIONAL: set to your JSON (Google Sheets “Publish to web” → JSON; or GitHub raw JSON)
+var LESSONS_JSON_URL = ""; // e.g., "https://<you>.github.io/<repo>/lessons.json"
+
+/* ===================== STATE, UTIL, LOGO ===================== */
 var S = {
   user: JSON.parse(localStorage.getItem("cc_user")||"{}"),
-  progress: JSON.parse(localStorage.getItem("cc_prog")||"{}")
+  progress: JSON.parse(localStorage.getItem("cc_prog")||"{}"),
+  xp: +(localStorage.getItem("cc_xp")||0)
 };
-function save(){
-  localStorage.setItem("cc_user",JSON.stringify(S.user));
-  localStorage.setItem("cc_prog",JSON.stringify(S.progress));
+function save(){ localStorage.setItem("cc_user",JSON.stringify(S.user)); localStorage.setItem("cc_prog",JSON.stringify(S.progress)); localStorage.setItem("cc_xp", String(S.xp)); }
+function tt(obj){
+  var lang=(S.user && S.user.lang)||'English';
+  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
+  if(obj && typeof obj==='object'){ if(obj[key]) return obj[key]; if(obj.en) return obj.en; }
+  return (typeof obj==='string')?obj:'';
 }
-function tt(obj){ return (obj && obj.en) ? obj.en : ""; }
+function $(sel,root){ return (root||document).querySelector(sel); }
+function setXP(v){ S.xp=Math.max(0, v); save(); var el=$("#xp"); if(el) el.textContent=S.xp; }
+function addXP(n){ setXP(S.xp + n); }
+var Analytics={ log:function(evt,data){ try{ var rec={t:Date.now(),evt:evt,data:data||{}}; var arr=JSON.parse(localStorage.getItem('cc_log')||'[]'); arr.push(rec); localStorage.setItem('cc_log',JSON.stringify(arr)); if(/\bdebug=1\b/.test(location.search)) console.log('[LOG]',rec); }catch(e){} }};
 
-/* ===== UI / Navigation ===== */
-function setNextEnabled(on){
-  var n=document.getElementById("btn-next");
-  if(on){ n.disabled=false; n.style.opacity=1; n.style.cursor="pointer"; }
-  else { n.disabled=true;  n.style.opacity=.5; n.style.cursor="not-allowed"; }
-}
+// Logo swap
+(function tryLoadLogo(){
+  var img=document.getElementById('logo-img');
+  var fb =document.getElementById('logo-fallback');
+  if(!img||!fb) return;
+  img.onload=function(){ img.style.display='block'; fb.style.display='none'; };
+  img.onerror=function(){ img.style.display='none'; fb.style.display='grid'; };
+})();
+
+/* ===================== NAV ===================== */
 function show(id){
-  var views=document.getElementsByClassName("view");
-  for(var i=0;i<views.length;i++){ views[i].classList.remove("active"); }
-  var v=document.getElementById("view-"+id);
-  if(v){ v.classList.add("active"); }
-  var tr=document.getElementById("top-right");
-  var name=(S.user && S.user.name)?S.user.name:"";
-  var ind =(S.user && S.user.ind)?S.user.ind:"—";
-  var lang=(S.user && S.user.lang)?String(S.user.lang):"EN";
-  try{ lang=String(lang).toUpperCase(); }catch(e){ lang="EN"; }
-  tr.textContent = name ? (name+" • "+ind+" • "+lang) : "";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  var v=document.getElementById("view-"+id); if(v) v.classList.add("active");
+  Analytics.log('view',{id:id});
+  var tr=$("#top-right");
+  if(tr){
+    var name=S.user.name||"", ind=S.user.ind||"—", lang=(S.user.lang||"English");
+    tr.textContent = name ? (name+" • "+ind+" • "+lang.toUpperCase().slice(0,2)) : "";
+  }
+  syncLangSwitcher();
 }
 function goto(where){
   if(where==="register") return show("register");
   if(where==="splash")   return show("splash");
   if(where==="home"){ renderHome(); return show("home"); }
-  if(where==="lesson"){ buildLesson1(); return show("lesson"); }
+  if(where==="lessons"){ renderLessons(); return show("lessons"); }
+  if(where==="lesson"){ buildLesson('L01', (S.user.lang||'English')); return show("lesson"); }
   if(where==="done")    return show("done");
 }
+function syncLangSwitcher(){ var sel=$("#lang-switch"); if(sel && S.user && S.user.lang){ sel.value=S.user.lang; } }
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='lang-switch'){
+    var v = e.target.value || 'English';
+    S.user = S.user || {};
+    S.user.lang = v; save();
+    var active = document.querySelector('.view.active');
+    if(active && active.id==='view-lesson'){ // rebuild with selected language if available
+      var cur = S.progress.current || {id:'L01'};
+      buildLesson(cur.id, v); show('lesson');
+    } else if(active && active.id==='view-home'){ renderHome(); show('home'); }
+    else if(active && active.id==='view-lessons'){ renderLessons(); }
+  }
+});
 
-/* ===== Registration + Home ===== */
+/* ===================== REGISTER + HOME ===================== */
 function saveRegistration(){
-  var name=document.getElementById("reg-name").value.replace(/^\s+|\s+$/g,"");
+  var name=($("#reg-name").value||"").trim();
+  var lang=($("#reg-lang").value||"").trim();
+  var ind =($("#reg-ind").value||"").trim();
   if(!name){ alert("Please enter your name."); return; }
-  S.user={
-    name:name,
-    lang:(document.getElementById("reg-lang").value||"English"),
-    ind:(document.getElementById("reg-ind").value||"—")
-  };
-  save(); renderHome(); show("home");
+  if(!lang){ alert("Please choose a preferred language."); return; }
+  if(!ind){ alert("Please choose your industry."); return; }
+  S.user={name,lang,ind}; save(); renderHome(); show("home");
 }
 function renderHome(){
-  document.getElementById("home-greet").textContent="Hi, "+S.user.name+" 👋";
-  var lang=(S.user.lang||"English");
-  document.getElementById("home-meta").textContent="Language: "+lang+" • Industry: "+S.user.ind;
-  var doneCount = (S.progress && S.progress.L01 && S.progress.L01.done) ? 1 : 0;
-  document.getElementById("bar").style.width = (Math.round(doneCount/30*100))+"%";
+  $("#home-greet").textContent="Hi, "+(S.user.name||"there")+" 👋";
+  $("#home-meta").textContent="Language: "+(S.user.lang||"English")+" • Industry: "+(S.user.ind||"—");
+  var doneCount = Object.keys(S.progress||{}).filter(k=>/^L\d{2}$/.test(k)&&S.progress[k].done).length;
+  $("#bar").style.width = (Math.round(doneCount/30*100))+"%";
 }
 
-/* ===== Lesson 1 ===== */
-var step=0; // 0..9
-function buildLesson1(){
-  document.getElementById("l1-title").textContent = tt(L1.title);
-  document.getElementById("l1-sub").textContent   = (S.user.ind||"—")+" • "+(S.user.lang||"English");
-  document.getElementById("l1-desc").textContent  = (S.user.name?S.user.name+", ":"")+tt(L1.desc);
-  S.progress.L01 = S.progress.L01 || {};
-  S.progress.L01.type = "thank-you";
-  save();
+/* ===================== LESSONS LIST ===================== */
+function lessonHasLanguage(lessonId, lang){
+  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
+  var base=L_DATA[lessonId];
+  if(!base) return (lessonId==='L01');
+  return !!(base.title && (base.title[key]||base.title.en));
+}
+function gotoLesson(id){
+  var lang=(S.user.lang||'English');
+  var useLang = lessonHasLanguage(id, lang) ? lang : 'English';
+  if(!lessonHasLanguage(id, lang) && lang!=='English'){
+    alert('This lesson is not yet available in '+lang+'. Showing English version for now.');
+  }
+  buildLesson(id, useLang); show('lesson');
+}
+function renderLessons(){
+  var host=$("#lessons-list"); if(!host) return; host.innerHTML='';
+  LESSONS.forEach(L=>{
+    var lang=(S.user.lang||'English');
+    var hasLang=lessonHasLanguage(L.id, lang);
+    var card=document.createElement('div'); card.className='card';
+    var ttl = (L_DATA[L.id] && L_DATA[L.id].title ? (L_DATA[L.id].title.en||("Lesson "+(+L.id.slice(1)))) : ("Lesson "+(+L.id.slice(1))));
+    card.innerHTML =
+      '<div class="row">'+
+        '<div><strong>'+ttl+'</strong><div class="muted">'+(L.track||'Track')+'</div></div>'+
+        '<div class="spacer"></div>'+
+        (hasLang
+          ? '<button class="primary" onclick="gotoLesson(\''+L.id+'\')">Open</button>'
+          : '<span class="pill">Not yet in '+lang+'</span> <button class="ghost" onclick="gotoLesson(\''+L.id+'\')">Open in English</button>'
+        )+
+      '</div>';
+    host.appendChild(card);
+  });
+}
+
+/* ===================== LESSON PLAYER (generic) ===================== */
+var ACTIVE_LESSON=null, step=0;
+function curL(){ return ACTIVE_LESSON || L1; }
+
+function buildLesson(lessonId, lang){
+  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
+  var base=L_DATA[lessonId] || L_DATA["L01"];
+  var title=(base.title && (base.title[key]||base.title.en)) || ("Lesson "+(+lessonId.slice(1)));
+  var intro=(base.intro && (base.intro[key]||base.intro.en)) || "";
+  var desc =(base.desc  && (base.desc[key] ||base.desc.en )) || "";
+  var tpl  =(base.promptTemplate && (base.promptTemplate[key]||base.promptTemplate.en)) || L1.promptTemplate.en;
+  var qc   =base.quizKC   || L1.quizKC;
+  var qm   =base.quizMain || L1.quizMain;
+  var type =base.type || "thank-you";
+  var track=base.track||"Communication";
+
+  ACTIVE_LESSON={title:{en:title},intro:{en:intro},desc:{en:desc},promptTemplate:{en:tpl},quizKC:qc,quizMain:qm,type,track};
+
+  // header
+  $("#pill-track").textContent = (track||'Track');
+  $("#pill-lesson").textContent = lessonId;
+  $("#l-title").textContent = title;
+  $("#l-sub").textContent   = (S.user.ind||"—")+" • "+lang;
+  $("#l-desc").textContent  = (S.user.name?S.user.name+", ":"")+desc;
+  $("#badge-ind").textContent = (S.user.ind||'—');
+  $("#badge-lang").textContent = lang;
+
+  // init progress slot
+  S.progress[lessonId]=S.progress[lessonId]||{};
+  S.progress.current={id:lessonId,lang:lang,type:type}; save();
+
   step=0; renderStep();
 }
 
-/* ===== Render steps ===== */
-function renderStep(){
-  var box=document.getElementById("steps"); box.innerHTML="";
-  var nextBtn=document.getElementById("btn-next");
-  var backBtn=document.getElementById("btn-back");
-  setNextEnabled(true);
+/* ===== fun: confetti ===== */
+function confettiBurst(){
+  var c=document.getElementById('confetti'); if(!c) return;
+  var ctx=c.getContext('2d'); var W=c.width=window.innerWidth, H=c.height=window.innerHeight;
+  var N=120, p=[]; for(let i=0;i<N;i++){ p.push({x:Math.random()*W,y:-20-Math.random()*H,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,sz:3+Math.random()*4,a:1}); }
+  var t=0, id;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    p.forEach(o=>{ ctx.globalAlpha=o.a; ctx.fillStyle=['#22c55e','#38bdf8','#fde047','#a78bfa'][o.sz&3]; ctx.fillRect(o.x,o.y,o.sz,o.sz*2); o.x+=o.vx; o.y+=o.vy; o.vy*=0.99; o.a*=0.985; });
+    t++; if(t<160) id=requestAnimationFrame(draw); else ctx.clearRect(0,0,W,H);
+  }
+  draw(); setTimeout(()=>cancelAnimationFrame(id), 2500);
+}
 
+/* ===== render steps (0..9) — same flow as before, now industry-aware ===== */
+function setNextEnabled(on){
+  var n=$("#btn-next"); if(!n) return;
+  if(on){ n.disabled=false; n.style.opacity=1; n.style.cursor="pointer"; }
+  else { n.disabled=true;  n.style.opacity=.5; n.style.cursor="not-allowed"; }
+}
+function indExample(kind){
+  // simple per-industry example texts
+  var ind=(S.user.ind||'Other');
+  var map={
+    "NGO":{aud:"program volunteers", platform:"WhatsApp", tone:"warm", len:"2–3 lines", format:"paragraph"},
+    "Education":{aud:"parents of grade 8 students", platform:"Email", tone:"supportive", len:"short paragraph", format:"email"},
+    "Business/Insurance":{aud:"policyholders", platform:"Email", tone:"professional", len:"2–3 lines", format:"email"},
+    "Marketing":{aud:"new subscribers", platform:"Instagram", tone:"upbeat", len:"2–3 lines", format:"caption"},
+    "Social Work":{aud:"community members", platform:"Telegram", tone:"caring", len:"short", format:"paragraph"},
+    "Healthcare":{aud:"clinic visitors", platform:"Poster", tone:"reassuring", len:"1–2 lines", format:"poster"},
+    "Government":{aud:"citizens", platform:"Facebook", tone:"informative", len:"short", format:"bullet points"},
+    "Other":{aud:"your audience", platform:"WhatsApp", tone:"warm", len:"2–3 lines", format:"paragraph"}
+  };
+  return map[ind] || map["Other"];
+}
+function renderStep(){
+  var L=curL(), cid=(S.progress.current && S.progress.current.id)||'L01';
+  var box=$("#steps"); box.innerHTML="";
+  var nextBtn=$("#btn-next"), backBtn=$("#btn-back");
+  var crumbs=$("#crumb-step"); if(crumbs){ crumbs.textContent = (step>=0?(" › Step "+step):""); }
+
+  // STEP 0 — intro
   if(step===0){
-    var hasPrior = !!(S.progress && S.progress.L01 && (S.progress.L01.p1 || S.progress.L01.r1 || S.progress.L01.aud));
+    var hasPrior=!!(S.progress[cid] && (S.progress[cid].p1||S.progress[cid].r1||S.progress[cid].aud));
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Intro</div><p>'+tt(L1.intro)+'</p>'+
-      '<p class="muted">Lesson 1 is a <strong>Thank-You Note</strong> practice so you can feel the co-creation flow in a simple, universal task.</p></div>'+
+      '<div class="bubble"><div class="kicker">Intro</div><p>'+tt(L.intro)+'</p>'+
+      '<p class="muted">We’ll start with a quick prompt, then co-create audience, platform, tone, length, and format to reduce back-and-forths.</p></div>'+
       '<div class="bubble you"><div class="kicker">Outcome-first mindset</div>'+
-      '<p>You don’t need a perfect prompt. State the <strong>outcome</strong>, and let the AI ask for missing details—like a waiter confirming your soup order while the kitchen handles the recipe.</p></div>'+
-      '<div class="bubble" style="display:'+(hasPrior?'block':'none')+'">'+
-      '<div class="kicker">Pick how to begin</div>'+
+      '<p>State the <strong>outcome</strong>, let AI ask for missing details — like ordering soup while the kitchen handles the recipe.</p></div>'+
+      (hasPrior?('<div class="bubble"><div class="kicker">Pick how to begin</div>'+
       '<div class="nav" style="justify-content:flex-start;gap:8px">'+
-      '<button class="ghost" onclick="resumeLesson1()">Resume where I left off</button>'+
-      '<button class="primary" onclick="startFreshLesson1()">Start fresh</button>'+
-      '</div><small class="muted">“Start fresh” clears your previous inputs for this lesson.</small></div>';
-    backBtn.textContent="← Exit"; backBtn.onclick=function(){goto('home');};
-    nextBtn.textContent = hasPrior ? "Or, Continue →" : "Start →";
+      '<button class="ghost" onclick="resumeLesson()">Resume where I left off</button>'+
+      '<button class="primary" onclick="startFresh()">Start fresh</button>'+
+      '</div><small class="muted">“Start fresh” clears your previous inputs for this lesson.</small></div>'):'');
+    if(backBtn){ backBtn.textContent="← Exit"; backBtn.onclick=function(){goto('lessons');}; }
+    if(nextBtn) nextBtn.textContent = hasPrior ? "Or, Continue →" : "Start →";
   }
 
+  // STEP 1 — user prompt (plain)
   if(step===1){
-    var prev = (S.progress && S.progress.L01 && S.progress.L01.p1) ? S.progress.L01.p1 : "";
+    var prev=(S.progress[cid] && S.progress[cid].p1)||"";
     box.innerHTML =
       '<div class="bubble you"><div class="kicker">Step 1 • Your quick prompt</div>'+
       '<textarea id="p1" placeholder="Write your one-line prompt here (no trigger)…">'+prev+'</textarea>'+
@@ -278,310 +484,247 @@ function renderStep(){
       '<button class="ghost" onclick="copyText(\'p1\')">Copy</button>'+
       '<a class="ghost" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer" style="padding:10px 14px;border:1px solid var(--border);border-radius:12px">Open ChatGPT ↗</a>'+
       '</div><div class="muted">Run it in ChatGPT as-is, then paste the response next.</div></div>';
-    nextBtn.textContent = "Next →";
+    if(nextBtn) nextBtn.textContent="Next →";
   }
 
+  // STEP 2 — paste AI response
   if(step===2){
-    var prevR1 = (S.progress && S.progress.L01 && S.progress.L01.r1) ? S.progress.L01.r1 : "";
+    var prevR1=(S.progress[cid] && S.progress[cid].r1)||"";
     box.innerHTML =
       '<div class="bubble"><div class="kicker">Step 2 • Paste AI response</div>'+
       '<textarea id="r1" placeholder="Paste ChatGPT’s response here…">'+prevR1+'</textarea>'+
       '<div class="bubble" style="margin-top:10px"><div class="kicker">Co-Creation Insight</div>'+
       '<p>Why might this feel generic? Without audience, platform, tone, length and format, AI guesses. We’ll add these next through a short conversation.</p>'+
-      '<p class="muted">Restaurant analogy: You order <em>tomato soup</em>; the waiter confirms spice level and portion. You enjoy; the kitchen handles the recipe.</p>'+
       '</div></div>';
-    nextBtn.textContent="Next →";
+    if(nextBtn) nextBtn.textContent="Next →";
   }
 
+  // STEP 3 — conversational Q&A (pre-fill by industry for speed)
   if(step===3){
-    S.progress.L01 = S.progress.L01 || {};
-    S.progress.L01.type = "thank-you";
-    var a=(S.progress.L01.aud||"");
-    var pf=(S.progress.L01.platform||"");
-    var t =(S.progress.L01.tone||"");
-    var l =(S.progress.L01.len||"");
-    var f =(S.progress.L01.format||"");
-    var lang=(S.progress.L01.lang||S.user.lang||"English");
-
+    var ex=indExample();
+    S.progress[cid]=S.progress[cid]||{};
+    var a=(S.progress[cid].aud||ex.aud), pf=(S.progress[cid].platform||ex.platform), t=(S.progress[cid].tone||ex.tone),
+        l=(S.progress[cid].len||ex.len), f=(S.progress[cid].format||ex.format), lang=(S.progress[cid].lang||S.user.lang||"English");
     box.innerHTML =
       '<div class="bubble you"><div class="kicker">Step 3 • Co-create details</div>'+
-      '<label>Who is the audience?</label><input id="aud" placeholder="e.g., Happiness Program attendees" value="'+a+'">'+
-      '<label style="margin-top:8px">Where will you publish this? (platform)</label><input id="platform" placeholder="e.g., Email, WhatsApp, Telegram, Instagram, Poster" value="'+pf+'">'+
-      '<label style="margin-top:8px">What tone should it feel like?</label><input id="tone" placeholder="e.g., warm, professional, inspiring, casual" value="'+t+'">'+
-      '<label style="margin-top:8px">How long should it be?</label><input id="len" placeholder="e.g., 1 line, 2–3 lines, short paragraph" value="'+l+'">'+
-      '<label style="margin-top:8px">Preferred format?</label><input id="format" placeholder="e.g., paragraph, bullet points, email, poster" value="'+f+'">'+
-      '<div class="muted" style="margin-top:10px"><strong>Note:</strong> In Lesson 1 we practice a <em>Thank-You</em> message to learn the co-creation model.</div>'+
+      '<label>Who is the audience?</label><input id="aud" placeholder="e.g., '+ex.aud+'" value="'+a+'">'+
+      '<label style="margin-top:8px">Where will you publish this? (platform)</label><input id="platform" placeholder="e.g., '+ex.platform+'" value="'+pf+'">'+
+      '<label style="margin-top:8px">What tone should it feel like?</label><input id="tone" placeholder="e.g., '+ex.tone+'" value="'+t+'">'+
+      '<label style="margin-top:8px">How long should it be?</label><input id="len" placeholder="e.g., '+ex.len+'" value="'+l+'">'+
+      '<label style="margin-top:8px">Preferred format?</label><input id="format" placeholder="e.g., '+ex.format+'" value="'+f+'">'+
       '<label style="margin-top:8px">Language?</label><input id="lang" placeholder="e.g., English, Hindi, Khmer" value="'+lang+'">'+
       '<small class="muted">Answer in your own words; we’ll assemble the best draft.</small></div>';
-    nextBtn.textContent="Generate improved prompt →";
+    if(nextBtn) nextBtn.textContent="Generate improved prompt →";
   }
 
+  // STEP 4 — improved prompt + channel guidance
   if(step===4){
-    var tpl = tt(L1.promptTemplate);
-    var a2=S.progress.L01.aud||"your audience";
-    var t2=S.progress.L01.tone||"warm";
-    var l2=S.progress.L01.len||"2–3 lines";
-    var f2=S.progress.L01.format||"paragraph";
-    var ty="thank-you";
-    var lang2=S.progress.L01.lang||"English";
-    var pf2=S.progress.L01.platform||"Email";
+    var tpl = tt(L.promptTemplate);
+    var a2=S.progress[cid].aud||"your audience";
+    var t2=S.progress[cid].tone||"warm";
+    var l2=S.progress[cid].len||"2–3 lines";
+    var f2=S.progress[cid].format||"paragraph";
+    var ty=S.progress.current.type||"thank-you";
+    var lang2=S.progress[cid].lang||"English";
+    var pf2=S.progress[cid].platform||"Email";
 
     var core = tpl.replace("[length]",l2).replace("[type]",ty)
                   .replace("[audience]",a2).replace("[tone]",t2)
                   .replace("[platform]",pf2).replace("[language]",lang2);
 
-    var p = (pf2||"").toLowerCase();
-    var channelGuide="";
-    if(p.indexOf("email")>-1){
-      channelGuide=" Add: a compelling Subject line (~5–7 words with a verb), a friendly salutation (e.g., “Dear …,”), a concise body, and a signature with name/org/contact. Include one clear CTA link.";
-    } else if(p.indexOf("whatsapp")>-1 || p.indexOf("telegram")>-1){
-      channelGuide=" Use short lines and friendly emojis (2–3), include a single clear CTA (e.g., 👉 Join here: [link]), keep under 80 words.";
-    } else if(p.indexOf("instagram")>-1){
-      channelGuide=" Provide a bold headline for the first line, a short caption (≤100 words), and 3–5 relevant hashtags.";
-    } else if(p.indexOf("poster")>-1){
-      channelGuide=" Provide a striking headline, 1–2 short supporting lines, and a compact CTA. Keep total text minimal for readability.";
-    } else {
-      channelGuide=" Keep it purpose-fit for the chosen platform, with one clear CTA.";
-    }
-    var improvedPrompt = core + channelGuide + (f2 ? (" Use the "+f2+" format.") : "");
+    var p=(pf2||"").toLowerCase();
+    var channelGuide = (p.indexOf("email")>-1) ? " Add: Subject (5–7 words), salutation, short body, signature, one clear CTA link."
+                      : (p.indexOf("whatsapp")>-1||p.indexOf("telegram")>-1) ? " Use short lines + 2–3 emojis, one clear CTA (👉 Join here: [link]), under ~80 words."
+                      : (p.indexOf("instagram")>-1) ? " First-line headline, short caption (≤100 words), 3–5 hashtags."
+                      : (p.indexOf("poster")>-1) ? " Striking headline, 1–2 support lines, compact CTA; minimal text."
+                      : " Keep it purpose-fit for the chosen platform, with one clear CTA.";
+    var improvedPrompt = core + channelGuide + (f2?(" Use the "+f2+" format."):"");
 
-    var r2Prev=(S.progress && S.progress.L01 && S.progress.L01.r2) ? S.progress.L01.r2 : "";
-    var structureHint = platformStructureHint(pf2);
-
+    var r2Prev=(S.progress[cid].r2||"");
     box.innerHTML =
       '<div class="bubble"><div class="kicker">Step 4 • Improved prompt</div>'+
       '<div class="bubble mono" id="improved">'+improvedPrompt+'</div>'+
-      '<div class="bubble" style="margin-top:8px"><div class="kicker">Channel structure</div>'+
-      '<p class="muted">'+structureHint+'</p></div>'+
       '<div class="nav" style="justify-content:flex-start;gap:8px">'+
       '<button class="ghost" onclick="copyImproved()">Copy prompt</button>'+
       '<a class="ghost" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer" style="padding:10px 14px;border:1px solid var(--border);border-radius:12px">Open ChatGPT ↗</a>'+
       '<span class="muted">Run it, then paste the improved response below.</span></div>'+
       '<textarea id="r2" placeholder="Paste ChatGPT’s improved response here…">'+r2Prev+'</textarea></div>';
-    nextBtn.textContent="Compare →";
+    if(nextBtn) nextBtn.textContent="Compare →";
   }
 
+  // STEP 5 — comparison + time saved
   if(step===5){
-    var p1=(S.progress.L01.p1||"");
-    var r1=(S.progress.L01.r1||"");
-    var r2=(S.progress.L01.r2||"");
-    function wc(s){ s=(s||"").replace(/^\s+|\s+$/g,""); if(!s) return 0; return s.split(/\s+/).length; }
+    var p1=(S.progress[cid].p1||"");
+    var r1=(S.progress[cid].r1||"");
+    var r2=(S.progress[cid].r2||"");
+    function wc(s){ s=(s||"").trim(); if(!s) return 0; return s.split(/\s+/).length; }
     var c1=wc(r1), c2=wc(r2);
-    var iter1 = (typeof S.progress.L01.iter1==="number") ? S.progress.L01.iter1 : 2;
-    var iter2 = (typeof S.progress.L01.iter2==="number") ? S.progress.L01.iter2 : 1;
-    var minsPerIter = (typeof S.progress.L01.minsPerIter==="number") ? S.progress.L01.minsPerIter : 3;
-    var saved = Math.max(0,(iter1-iter2))*minsPerIter;
+    var iter1=(typeof S.progress[cid].iter1==="number")?S.progress[cid].iter1:2;
+    var iter2=(typeof S.progress[cid].iter2==="number")?S.progress[cid].iter2:1;
+    var mins =(typeof S.progress[cid].minsPerIter==="number")?S.progress[cid].minsPerIter:3;
+    var saved=Math.max(0,(iter1-iter2))*mins;
 
-    var clarityChecks = [
-      {k:"Audience specified", ok: !!S.progress.L01.aud},
-      {k:"Platform captured", ok: !!S.progress.L01.platform},
-      {k:"Tone chosen", ok: !!S.progress.L01.tone},
-      {k:"Length & format set", ok: !!S.progress.L01.len || !!S.progress.L01.format},
-      {k:"CTA included", ok: /join|register|contact|learn more|call|email|link/i.test(r2||"")}
-    ];
-    var list="";
-    for(var i=0;i<clarityChecks.length;i++){ list += "<li>"+(clarityChecks[i].ok?"✅":"⚠️")+" "+clarityChecks[i].k+"</li>"; }
+    var clarity=[
+      {k:"Audience specified", ok:!!S.progress[cid].aud},
+      {k:"Platform captured", ok:!!S.progress[cid].platform},
+      {k:"Tone chosen", ok:!!S.progress[cid].tone},
+      {k:"Length & format set", ok:!!S.progress[cid].len || !!S.progress[cid].format},
+      {k:"CTA included", ok:/join|register|contact|learn more|call|email|link/i.test(r2||"")}
+    ].map(o=>"<li>"+(o.ok?"✅":"⚠️")+" "+o.k+"</li>").join("");
 
     box.innerHTML =
       '<div class="bubble"><div class="kicker">Step 5 • Comparison</div>'+
       '<div class="grid2"><div><strong>Your initial prompt</strong><div class="mono">'+(p1||'—')+'</div></div>'+
-      '<div><strong>Improved prompt</strong><div class="mono">'+(S.progress.L01.improved||document.getElementById("improved").textContent||'—')+'</div></div></div>'+
+      '<div><strong>Improved prompt</strong><div class="mono">'+(S.progress[cid].improved||$("#improved")?.textContent||'—')+'</div></div></div>'+
       '<div class="grid2" style="margin-top:8px"><div><strong>Initial response</strong><div class="mono">'+(r1||'—')+'</div></div>'+
       '<div><strong>Improved response</strong><div class="mono">'+(r2||'—')+'</div></div></div>'+
       '<div class="bubble" style="margin-top:10px"><div class="kicker">Why the improved version is better</div>'+
-      '<ul class="muted" style="margin-top:6px">'+list+'</ul>'+
-      '<p class="muted">Word count — initial: '+c1+', improved: '+c2+'. The goal is better <strong>fit-for-platform</strong> and clearer <strong>outcome</strong>, not just length.</p>'+
+      '<ul class="muted" style="margin-top:6px">'+clarity+'</ul>'+
+      '<p class="muted">Word count — initial: '+c1+', improved: '+c2+'. Better fit-for-platform and clearer outcome usually reduce iterations.</p>'+
       '<div class="grid2">'+
-      '<div><label># of back-and-forths you needed initially</label><input id="iter1" type="number" min="0" value="'+iter1+'"></div>'+
-      '<div><label># after the improved prompt</label><input id="iter2" type="number" min="0" value="'+iter2+'"></div>'+
-      '<div><label>Minutes per back-and-forth (avg)</label><input id="minsPerIter" type="number" min="1" value="'+minsPerIter+'"></div>'+
+      '<div><label># of back-and-forths initially</label><input id="iter1" type="number" min="0" value="'+iter1+'"></div>'+
+      '<div><label># after improved prompt</label><input id="iter2" type="number" min="0" value="'+iter2+'"></div>'+
+      '<div><label>Minutes per iteration (avg)</label><input id="minsPerIter" type="number" min="1" value="'+mins+'"></div>'+
       '</div>'+
-      '<p class="muted" id="saveMsg">Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load (AI handled details; you focused on the outcome).</p>'+
+      '<p class="muted" id="saveMsg">Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load.</p>'+
       '<div class="nav" style="justify-content:flex-start"><button class="ghost" onclick="recalcSaved()">Recalculate</button></div>'+
       '</div></div>';
-    nextBtn.textContent="Knowledge Check →";
+    if(nextBtn) nextBtn.textContent="Knowledge Check →";
   }
 
+  // STEP 6 — knowledge check (2 Qs)
   if(step===6){
-    var kc=L1.quizKC, s=S.progress.L01||{};
-    var html = '<div class="bubble"><div class="kicker">Step 6 • Knowledge Check</div>';
+    var kc=L.quizKC, s=S.progress[cid]||{}; var html='<div class="bubble"><div class="kicker">Step 6 • Knowledge Check</div>';
     for(var i=0;i<kc.length;i++){
-      var q=kc[i];
-      var chosen = s["kc_"+q.id] || "";
-      var exp = s["kc_"+q.id] ? ( s["kc_ok_"+q.id] ? '<span class="ok">✓ Correct</span>' : '<span class="err">✗ Try again</span>' ) : '';
-      html += '<div class="bubble"><p><strong>Q'+(i+1)+'.</strong> '+tt(q.q)+'</p><div class="answers">';
-      var opts = q.opts.en;
-      for(var j=0;j<opts.length;j++){
-        var o=opts[j];
-        html += '<label><input type="radio" name="'+q.id+'" value="'+o+'" '+(chosen===o?'checked':'')+'> <span>'+o+'</span></label>';
-      }
-      html += '</div><div id="exp_'+q.id+'" class="muted">'+exp+'</div></div>';
+      var q=kc[i], chosen=s["kc_"+q.id]||"", exp=s["kc_"+q.id]?( s["kc_ok_"+q.id] ? '<span class="ok">✓ Correct</span>' : '<span class="err">✗ Try again</span>'):'';
+      html+='<div class="bubble"><p><strong>Q'+(i+1)+'.</strong> '+tt(q.q)+'</p><div class="answers">';
+      var opts=q.opts.en; for(var j=0;j<opts.length;j++){ var o=opts[j]; html+='<label><input type="radio" name="'+q.id+'" value="'+o+'" '+(chosen===o?'checked':'')+'> <span>'+o+'</span></label>'; }
+      html+='</div><div id="exp_'+q.id+'" class="muted">'+exp+'</div></div>';
     }
-    html += '</div>';
-    box.innerHTML = html;
-    nextBtn.textContent="Quiz →";
-    setNextEnabled(passedKC());
+    html+='</div>'; box.innerHTML=html;
+    if(nextBtn) nextBtn.textContent="Quiz →"; setNextEnabled(passedKC());
 
-    var radios = box.querySelectorAll('input[type="radio"]');
-    for(var r=0;r<radios.length;r++){
-      radios[r].addEventListener('change', (function(){
-        return function(e){
-          var id=e.target.name, choice=e.target.value;
-          var correctKey="";
-          for(var k=0;k<L1.quizKC.length;k++){ if(L1.quizKC[k].id===id){ correctKey=L1.quizKC[k].key; break; } }
-          var right = (choice && choice.charAt(0)===correctKey);
-          S.progress.L01["kc_"+id]=choice;
-          S.progress.L01["kc_ok_"+id]=right;
-          save();
-          var expEl=document.getElementById("exp_"+id);
-          if(expEl){ expEl.innerHTML = right?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Try again</span>'; }
-          setNextEnabled(passedKC());
-        };
-      })());
-    }
+    box.querySelectorAll('input[type="radio"]').forEach(r=>{
+      r.addEventListener('change', function(e){
+        var id=e.target.name, choice=e.target.value, key="";
+        for(var k=0;k<L.quizKC.length;k++){ if(L.quizKC[k].id===id){ key=L.quizKC[k].key; break; } }
+        var right=(choice && choice.charAt(0)===key); S.progress[cid]["kc_"+id]=choice; S.progress[cid]["kc_ok_"+id]=right; save();
+        var expEl=$("#exp_"+id); if(expEl) expEl.innerHTML = right?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Try again</span>';
+        setNextEnabled(passedKC());
+      });
+    });
   }
 
+  // STEP 7 — quiz (3 Qs)
   if(step===7){
-    var qs=L1.quizMain, s2=S.progress.L01||{};
-    var html2 = '<div class="bubble"><div class="kicker">Step 7 • Quiz</div>';
+    var qs=L.quizMain, s2=S.progress[cid]||{}; var html2='<div class="bubble"><div class="kicker">Step 7 • Quiz</div>';
     for(var i2=0;i2<qs.length;i2++){
-      var q2=qs[i2];
-      var chosen2 = s2["quiz_"+q2.id] || "";
-      var exp2 = s2["quiz_"+q2.id] ? ( (chosen2.charAt(0)===q2.key) ? '<span class="ok">✓ Correct</span>' : '<span class="err">✗ Incorrect</span>' ) : '';
-      html2 += '<div class="bubble"><p><strong>Q'+(i2+1)+'.</strong> '+tt(q2.q)+'</p><div class="answers">';
-      var opts2 = q2.opts.en;
-      for(var j2=0;j2<opts2.length;j2++){
-        var o2=opts2[j2];
-        html2 += '<label><input type="radio" name="'+q2.id+'" value="'+o2+'" '+(chosen2===o2?'checked':'')+'> <span>'+o2+'</span></label>';
-      }
-      html2 += '</div><div id="qexp_'+q2.id+'" class="muted">'+exp2+'</div></div>';
+      var q2=qs[i2], chosen2=s2["quiz_"+q2.id]||"", exp2=s2["quiz_"+q2.id] ? ( (chosen2.charAt(0)===q2.key)?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Incorrect</span>'):'';
+      html2+='<div class="bubble"><p><strong>Q'+(i2+1)+'.</strong> '+tt(q2.q)+'</p><div class="answers">';
+      var opts2=q2.opts.en; for(var j2=0;j2<opts2.length;j2++){ var o2=opts2[j2]; html2+='<label><input type="radio" name="'+q2.id+'" value="'+o2+'" '+(chosen2===o2?'checked':'')+'> <span>'+o2+'</span></label>'; }
+      html2+='</div><div id="qexp_'+q2.id+'" class="muted">'+exp2+'</div></div>';
     }
-    html2 += '<div class="nav" style="justify-content:flex-start"><button class="ghost" onclick="gradeQuiz()">Grade quiz</button><span id="quizScore" class="muted" style="margin-left:10px"></span></div></div>';
-    box.innerHTML = html2;
-    nextBtn.textContent="Home Assignment →";
+    html2+='<div class="nav" style="justify-content:flex-start"><button class="ghost" onclick="gradeQuiz()">Grade quiz</button><span id="quizScore" class="muted" style="margin-left:10px"></span></div></div>';
+    box.innerHTML=html2; if(nextBtn) nextBtn.textContent="Home Assignment →";
   }
 
+  // STEP 8 — assignment
   if(step===8){
-    var pv = (S.progress.L01.assign||"");
+    var pv=(S.progress[cid].assign||"");
     box.innerHTML =
       '<div class="bubble you"><div class="kicker">Step 8 • Home Assignment</div>'+
-      '<p>Create a 2–3 line <strong>'+(S.progress.L01.type||'thank-you')+'</strong> for <em>'+(S.progress.L01.aud||'your audience')+
-      '</em> in a <em>'+(S.progress.L01.tone||'warm')+'</em> tone for <strong>'+(S.progress.L01.platform||'your platform')+
-      '</strong>. Use the <em>'+(S.progress.L01.format||'paragraph')+'</em> format. Paste your best version below.</p>'+
+      '<p>Create a 2–3 line <strong>'+(S.progress.current.type||'thank-you')+'</strong> for <em>'+(S.progress[cid].aud||'your audience')+
+      '</em> in a <em>'+(S.progress[cid].tone||'warm')+'</em> tone for <strong>'+(S.progress[cid].platform||'your platform')+
+      '</strong>. Use the <em>'+(S.progress[cid].format||'paragraph')+'</em> format. Paste your best version below.</p>'+
       '<textarea id="assign" placeholder="Paste your final version here…">'+pv+'</textarea>'+
-      '<div class="muted" style="margin-top:6px">Tip: Add one clear CTA (join, contact, register, like/follow). For chat platforms, include a link with a pointing emoji 👉</div>'+
+      '<div class="muted" style="margin-top:6px">Tip: Add one clear CTA (join, contact, register, like/follow). For chat platforms, include a link with 👉</div>'+
       '</div>';
-    nextBtn.textContent="Wrap-up →";
+    if(nextBtn) nextBtn.textContent="Wrap-up →";
   }
 
+  // STEP 9 — wrap-up + XP + confetti
   if(step===9){
     box.innerHTML =
       '<div class="bubble"><div class="kicker">Step 9 • Wrap-up</div>'+
       '<p>Great job, '+(S.user.name||'there')+'! You experienced how outcome-first details improve quality and reduce iterations—AI handles the “recipe”, you enjoy the “soup”.</p>'+
       '<ul class="muted"><li>Saved time + reduced mental load.</li>'+
-      '<li><strong>Real life tip:</strong> When you use ChatGPT directly, prefix your own prompt with a trigger like <code>Co-Create:</code>, <code>Co-Pilot:</code>, <code>Help me:</code>, or <code>I want:</code> so it asks clarifiers before drafting.</li>'+
-      '<li>Next: Lesson 2 — Define Clear Outcomes.</li></ul></div>';
-    nextBtn.textContent="Celebrate →";
+      '<li><strong>Real life tip:</strong> In ChatGPT, prefix your prompt with <code>Co-Create:</code>, <code>Co-Pilot:</code>, or <code>Help me:</code> so it asks clarifiers before drafting.</li>'+
+      '<li>Next: choose another lesson from the Lessons page.</li></ul></div>';
+    if(nextBtn) nextBtn.textContent="Celebrate →";
   }
-
-  backBtn.disabled=(step===0);
 }
 
-/* ===== Helpers ===== */
-function platformStructureHint(pf){
-  var p=(pf||"").toLowerCase();
-  if(p.indexOf("email")>-1) return "Email structure: Subject (5–7 words with a verb) • Salutation (Dear …,) • Short body • Signature (name/org/contact) • One clear CTA link.";
-  if(p.indexOf("whatsapp")>-1 || p.indexOf("telegram")>-1) return "Chat: Short lines • 2–3 emojis • One clear CTA link (👉 Join here) • ~80 words.";
-  if(p.indexOf("instagram")>-1) return "Instagram: First-line headline • Brief caption (≤100 words) • 3–5 hashtags.";
-  if(p.indexOf("poster")>-1) return "Poster: Bold headline • 1–2 support lines • Very short CTA • Minimal text.";
-  return "Generic: Keep fit-for-platform with one clear CTA.";
-}
-function passedKC(){
-  var allOk=true;
-  for(var i=0;i<L1.quizKC.length;i++){ if(!(S.progress.L01["kc_ok_"+L1.quizKC[i].id]===true)){ allOk=false; break; } }
-  return allOk;
-}
-function gradeQuiz(){
-  var qs=L1.quizMain, score=0, total=qs.length;
-  for(var i=0;i<qs.length;i++){
-    var q=qs[i], el=document.querySelector('input[name="'+q.id+'"]:checked');
-    var chosen = el ? el.value : "";
-    if(chosen){
-      S.progress.L01["quiz_"+q.id]=chosen;
-      if(chosen.charAt(0)===q.key) score++;
-      var expEl=document.getElementById("qexp_"+q.id);
-      if(expEl){ expEl.innerHTML = (chosen.charAt(0)===q.key)?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Incorrect</span>'; }
-    }
-  }
-  save();
-  var scoreEl=document.getElementById("quizScore"); if(scoreEl){ scoreEl.textContent="Score: "+score+"/"+total; }
-}
-function recalcSaved(){
-  var i1=+document.getElementById("iter1").value||0;
-  var i2=+document.getElementById("iter2").value||0;
-  var m =+document.getElementById("minsPerIter").value||1;
-  var saved=Math.max(0,(i1-i2))*m;
-  S.progress.L01.iter1=i1; S.progress.L01.iter2=i2; S.progress.L01.minsPerIter=m; save();
-  document.getElementById("saveMsg").innerHTML='Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load.';
-}
-function copyText(id){
-  var t=document.getElementById(id).value;
-  if(!t){ alert("Nothing to copy."); return; }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){ alert("Copied!"); }, function(){ alert("Copied. (If not, long-press and copy manually.)"); });
-  } else { alert("Long-press the text and Copy."); }
-}
-function copyImproved(){
-  var el=document.getElementById("improved");
-  var t=el?el.textContent:"";
-  if(!t){ alert("Nothing to copy."); return; }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){ alert("Improved prompt copied!"); }, function(){ alert("Copied. (If not, long-press and copy manually.)"); });
-  } else { alert("Long-press the text and Copy."); }
-}
+/* ===================== STEP ACTIONS ===================== */
+function startFresh(){ var cid=(S.progress.current&&S.progress.current.id)||'L01'; S.progress[cid]={type:S.progress.current.type}; save(); step=1; renderStep(); }
+function resumeLesson(){ step=1; renderStep(); }
+function copyText(id){ var t=($("#"+id).value||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Copied!"),()=>alert("Copied. If not, long-press to copy.")); } else { alert("Long-press to copy."); } }
+function copyImproved(){ var t=($("#improved")?.textContent||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Improved prompt copied!"),()=>alert("Copied. If not, long-press to copy.")); } else { alert("Long-press to copy."); } }
+function passedKC(){ var L=curL(), cid=(S.progress.current&&S.progress.current.id)||'L01'; for(var i=0;i<L.quizKC.length;i++){ if(!(S.progress[cid]["kc_ok_"+L.quizKC[i].id]===true)) return false; } return true; }
+function gradeQuiz(){ var L=curL(), cid=(S.progress.current&&S.progress.current.id)||'L01'; var score=0,total=L.quizMain.length; for(var i=0;i<L.quizMain.length;i++){ var q=L.quizMain[i], el=document.querySelector('input[name="'+q.id+'"]:checked'); var chosen=el?el.value:""; if(chosen){ S.progress[cid]["quiz_"+q.id]=chosen; if(chosen.charAt(0)===q.key) score++; var expEl=$("#qexp_"+q.id); if(expEl){ expEl.innerHTML=(chosen.charAt(0)===q.key)?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Incorrect</span>'; } } } save(); var scoreEl=$("#quizScore"); if(scoreEl){ scoreEl.textContent="Score: "+score+"/"+total; } }
 
-/* ===== Reset/Resume ===== */
-function startFreshLesson1(){ S.progress = S.progress || {}; S.progress.L01 = { type:"thank-you" }; save(); step=1; renderStep(); }
-function resumeLesson1(){ step=1; renderStep(); }
+/* recalc saved time */
+function recalcSaved(){ var cid=(S.progress.current&&S.progress.current.id)||'L01'; var i1=+$("#iter1").value||0, i2=+$("#iter2").value||0, m=+$("#minsPerIter").value||1; var saved=Math.max(0,(i1-i2))*m; S.progress[cid].iter1=i1; S.progress[cid].iter2=i2; S.progress[cid].minsPerIter=m; save(); $("#saveMsg").innerHTML='Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load.'; }
 
-/* ===== Start/Back/Boot ===== */
+/* next/back */
 function nextStep(){
-  if(step===1){ S.progress.L01=S.progress.L01||{}; S.progress.L01.p1=document.getElementById("p1").value; save(); }
-  if(step===2){ S.progress.L01=S.progress.L01||{}; S.progress.L01.r1=document.getElementById("r1").value; save(); }
-  if(step===3){
-    S.progress.L01=S.progress.L01||{};
-    S.progress.L01.aud=document.getElementById("aud").value;
-    S.progress.L01.platform=document.getElementById("platform").value;
-    S.progress.L01.tone=document.getElementById("tone").value;
-    S.progress.L01.len=document.getElementById("len").value;
-    S.progress.L01.format=document.getElementById("format").value;
-    S.progress.L01.lang=document.getElementById("lang").value || (S.user.lang||"English");
-    save();
+  var cid=(S.progress.current&&S.progress.current.id)||'L01';
+  if(step===1){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].p1=$("#p1").value; save(); }
+  if(step===2){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].r1=$("#r1").value; save(); }
+  if(step===3){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].aud=$("#aud").value; S.progress[cid].platform=$("#platform").value; S.progress[cid].tone=$("#tone").value; S.progress[cid].len=$("#len").value; S.progress[cid].format=$("#format").value; S.progress[cid].lang=$("#lang").value || (S.user.lang||"English"); save(); }
+  if(step===4){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].improved=$("#improved").textContent; S.progress[cid].r2=$("#r2").value; save(); }
+  if(step===8){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].assign=$("#assign").value; save(); }
+  if(step===9){
+    S.progress[cid]=S.progress[cid]||{}; if(!S.progress[cid].done){ S.progress[cid].done=true; addXP(10); confettiBurst(); Analytics.log('lesson_complete',{lesson:cid}); } save();
+    renderDone(); show('done'); return;
   }
-  if(step===4){ S.progress.L01=S.progress.L01||{}; S.progress.L01.improved=document.getElementById("improved").textContent; S.progress.L01.r2=document.getElementById("r2").value; save(); }
-  if(step===8){ S.progress.L01=S.progress.L01||{}; S.progress.L01.assign=document.getElementById("assign").value; save(); }
-  if(step===9){ S.progress.L01=S.progress.L01||{}; S.progress.L01.done=true; save(); renderDone(); goto('done'); return; }
+  Analytics.log('step_next',{lesson:cid,step:step});
   step++; renderStep();
 }
 function prevStep(){ if(step>0){ step--; renderStep(); } }
-function renderDone(){
-  document.getElementById("done-title").textContent="Great work, "+(S.user.name||"there")+"!";
-  document.getElementById("done-msg").textContent="Lesson 1 complete. Lesson 2 will unlock in the full course.";
+function renderDone(){ $("#done-title").textContent="Great work, "+(S.user.name||"there")+"!"; $("#done-msg").textContent="Lesson complete. Your XP increased by 10 ⭐"; }
+
+/* ===================== DATA LOADER (optional JSON) ===================== */
+function awaitIfPromise(x){ if(x && typeof x.then==='function') x.then(()=>{}).catch(()=>{}); }
+async function loadLessonsFromURL(){
+  if(!LESSONS_JSON_URL) return;
+  try{
+    var res = await fetch(LESSONS_JSON_URL, {cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    var data = await res.json();
+    Object.assign(L_DATA, data);
+    Analytics.log('data_loaded', {count:Object.keys(L_DATA).length});
+  }catch(e){
+    console.warn('LESSONS_JSON_URL load failed', e);
+    Analytics.log('data_error', {err:String(e)});
+  }
 }
 
-/* ===== Ensure iPhone binds the Start button ===== */
+/* ===================== ROUTER + BOOT ===================== */
 function attachStartBtn(){
-  var btn=document.getElementById("btn-start");
-  if(btn){ btn.onclick=function(e){ e.preventDefault(); goto('register'); }; }
+  var btn=document.getElementById("btn-start"); if(btn){ btn.onclick=function(e){ e.preventDefault(); goto('register'); return false; }; }
+  var link=document.getElementById("link-start"); if(link){ link.onclick=function(){ location.hash="#register"; }; }
 }
 document.addEventListener("DOMContentLoaded", attachStartBtn);
 window.addEventListener("load", attachStartBtn);
+function routeFromHash(){
+  var h=(location.hash||"").replace(/^#/,"");
+  if(!h) return;
+  if(h==="register") goto("register");
+  else if(h==="home") goto("home");
+  else if(h==="lessons") goto("lessons");
+  else if(h==="lesson") goto("lesson");
+  else if(h==="done") goto("done");
+}
+window.addEventListener("hashchange", routeFromHash);
 
-/* ===== Boot ===== */
-(function(){ if(S.user && S.user.name){ renderHome(); show('home'); } else { show('splash'); } })();
+(async function boot(){
+  if(/\breset=1\b/.test(location.search)){ localStorage.removeItem('cc_user'); localStorage.removeItem('cc_prog'); localStorage.removeItem('cc_xp'); }
+  setXP(S.xp||0);
+  awaitIfPromise(loadLessonsFromURL());
+  if(S.user && S.user.name){ renderHome(); show('home'); } else { show('splash'); }
+  routeFromHash();
+})();
 </script>
 
-<!-- ===== SECTION: End ===== -->
 </body>
 </html>
-
