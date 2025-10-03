@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CoCreate — Outcome-First AI (30 Lessons)</title>
+<title>CoCreate — Outcome-First AI (Google Sheets)</title>
 
-<!-- ============ SECTION: Styles ============ -->
+<!-- ============ Styles ============ -->
 <style>
 :root{
   --bg:#0b1222; --panel:#0e1530; --card:#111b3a; --text:#e7e8ea; --muted:#a9b2c2;
-  --brand:#22c55e; --accent:#38bdf8; --border:#1f2a4a; --ok:#10b981; --err:#ef4444; --warn:#f59e0b;
+  --brand:#22c55e; --accent:#38bdf8; --border:#1f2a4a; --ok:#10b981; --err:#ef4444;
   --r:16px; --shadow:0 12px 30px rgba(0,0,0,.35);
 }
 html,body{height:100%}
@@ -30,6 +30,12 @@ header{position:sticky;top:0;z-index:10;background:#0b1222cc;backdrop-filter:blu
 .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:#0e1733;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
 .mono{white-space:pre-wrap;background:rgba(255,255,255,.03);padding:10px;border-radius:10px}
 .center{text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.progress{height:10px;background:#0b1328;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%}
+.view{display:none;animation:.35s fade ease} .view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)}}
 
 input,textarea,button,select{font:inherit}
 input,textarea,select{width:100%;background:#0e1733;color:var(--text);border:1px solid var(--border);padding:10px;border-radius:12px}
@@ -38,30 +44,17 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
 .primary{background:linear-gradient(135deg,var(--brand),#16a34a);border:none;font-weight:700}
 .ghost{background:transparent}
 .err{color:var(--err)} .ok{color:var(--ok);font-weight:600}
-.progress{height:10px;background:#0b1328;border:1px solid var(--border);border-radius:999px;overflow:hidden}
-.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%}
-
-.view{display:none;animation:.35s fade ease} .view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)}}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
-#btn-next[disabled]{opacity:.5;cursor:not-allowed}
 
 .answers label{display:flex;align-items:center;gap:8px;margin:8px 0}
 .answers input[type="radio"]{-webkit-appearance:radio;appearance:radio;width:16px;height:16px;margin:0;vertical-align:middle}
 .answers span{flex:1;line-height:1.45;letter-spacing:.1px;text-align:left}
 
 .badge{display:inline-flex;gap:6px;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;background:#0d1838}
-.xp{font-weight:700;color:#a6f3bd}
-
-/* confetti canvas overlay */
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
-@media (max-width:420px){ .wrap{padding:14px} .grid2{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 
-<!-- ============ SECTION: Header ============ -->
+<!-- ============ Header ============ -->
 <header>
   <div class="wrap row">
     <div class="logo">
@@ -70,8 +63,6 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
       <div>CoCreate <span class="muted">• Outcome-First AI</span></div>
     </div>
     <div class="spacer"></div>
-
-    <!-- Language switch + XP -->
     <div class="row" style="gap:8px;align-items:center">
       <div id="top-right" class="muted"></div>
       <select id="lang-switch" aria-label="Language">
@@ -79,24 +70,13 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
         <option value="Hindi">HI</option>
         <option value="Khmer">KM</option>
       </select>
-      <span class="badge">⭐ XP: <span id="xp" class="xp">0</span></span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ============ SECTION: Breadcrumbs ============ -->
-  <nav id="crumbs" class="row" style="gap:6px;align-items:center;margin:10px 0">
-    <a href="#" onclick="goto('splash');return false;" class="muted">Splash</a> ›
-    <a href="#" onclick="goto('register');return false;" class="muted">Register</a> ›
-    <a href="#" onclick="goto('home');return false;" class="muted">Home</a> ›
-    <a href="#" onclick="goto('lessons');return false;" class="muted">Lessons</a> ›
-    <a href="#" onclick="goto('lesson');return false;" class="muted">Lesson</a>
-    <span id="crumb-step" class="muted"></span>
-  </nav>
-
-  <!-- ============ SECTION: Splash ============ -->
+  <!-- ============ Splash ============ -->
   <section id="view-splash" class="view active">
     <div class="card center">
       <div class="logo" style="justify-content:center;margin-bottom:6px">
@@ -107,12 +87,11 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
       <p class="muted">Let AI do the heavy lifting while you focus on results.</p>
       <div class="nav" style="justify-content:center">
         <button id="btn-start" class="primary" type="button" onclick="goto('register');return false;">Get Started</button>
-        <a id="link-start" class="ghost" href="#register" style="padding:10px 14px;border:1px solid var(--border);border-radius:12px">Open via Link ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ SECTION: Registration (mandatory) ============ -->
+  <!-- ============ Registration (mandatory) ============ -->
   <section id="view-register" class="view">
     <div class="card">
       <h2>Let's personalize your journey</h2>
@@ -145,24 +124,24 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
           </select>
         </div>
       </div>
-      <div class="nav"><button class="primary" onclick="saveRegistration()">Continue</button></div>
+      <div class="nav">
+        <button class="ghost" onclick="openProfile()">Edit Profile</button>
+        <button class="primary" onclick="saveRegistration()">Continue</button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ SECTION: Home ============ -->
+  <!-- ============ Home ============ -->
   <section id="view-home" class="view">
     <div class="card">
       <h2 id="home-greet">Hi!</h2>
       <div class="muted" id="home-meta"></div>
       <div class="progress" style="margin:10px 0"><span id="bar" style="width:0%"></span></div>
-      <div class="nav">
-        <button class="ghost" onclick="goto('lessons')">Browse Lessons</button>
-        <button class="primary" onclick="goto('lesson')">Start Lesson 1</button>
-      </div>
+      <div class="nav" id="home-nav"></div>
     </div>
   </section>
 
-  <!-- ============ SECTION: Lessons Index (30 items) ============ -->
+  <!-- ============ Lessons Index (cards) ============ -->
   <section id="view-lessons" class="view">
     <div class="card">
       <h2>Lessons</h2>
@@ -170,11 +149,11 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
     </div>
   </section>
 
-  <!-- ============ SECTION: Lesson Player ============ -->
+  <!-- ============ Lesson Player ============ -->
   <section id="view-lesson" class="view">
     <div class="card">
       <div class="row" style="align-items:center">
-        <span class="pill" id="pill-track">💬 Communication</span>
+        <span class="pill" id="pill-track">Track</span>
         <div class="spacer"></div>
         <span class="pill" id="pill-lesson">Lesson</span>
       </div>
@@ -196,7 +175,7 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
     </div>
   </section>
 
-  <!-- ============ SECTION: Celebration ============ -->
+  <!-- ============ Celebration ============ -->
   <section id="view-done" class="view">
     <div class="card center">
       <div style="font-size:42px">🎉</div>
@@ -210,84 +189,10 @@ button{background:#0e1733;border:1px solid var(--border);color:var(--text);paddi
 
 </main>
 
-<canvas id="confetti"></canvas>
-
-<!-- ============ SECTION: JavaScript ============ -->
+<!-- ============ Script ============ -->
 <script>
-/* ===================== DATA: L01 (inline) + directory ===================== */
-// L01 fully authored (EN + HI + KM core strings)
-var L1 = {
-  track:"Communication",
-  type:"thank-you",
-  title:{
-    en:"Why Prompts Fail, Why Conversations Work",
-    hi:"प्रॉम्प्ट क्यों चूकते हैं, बातचीत क्यों काम करती है",
-    km:"ហេតុអ្វី​ពាក្យ​បញ្ជា​បរាជ័យ តែការសន្ទនា​ដំណើរការ"
-  },
-  intro:{
-    en:"One magic prompt rarely works. Conversation adds context, constraints, and examples so results land right.",
-    hi:"एक जादुई प्रॉम्प्ट शायद ही काम करती है। बातचीत संदर्भ, सीमाएँ और उदाहरण जोड़ती है ताकि परिणाम सही बैठें।",
-    km:"ពាក្យ​បញ្ជា​មួយឯង​កម្រ​ដំណើរការ។ ការសន្ទនា​បន្ថែម​បរិបទ កំណត់ និង​ឧទាហរណ៍ ដើម្បី​ឲ្យលទ្ធផល​ត្រឹមត្រូវ។"
-  },
-  desc:{
-    en:"Try a quick one-line prompt, then see how adding audience, tone, length, format, and platform improves results and reduces iterations.",
-    hi:"एक छोटी पंक्ति से शुरू करें, फिर देखें कि श्रोता, टोन, लंबाई, फॉर्मेट और प्लेटफ़ॉर्म जोड़ने से परिणाम कैसे सुधरते हैं और चक्कर कम लगते हैं।",
-    km:"សាក​ល្បង​ពាក្យ​បញ្ជា​ខ្លីមួយ បន្ទាប់មក​បន្ថែម​ទស្សនិកជន សំលេង ប្រវែង ទ្រង់ទ្រាយ និងវេទិកា ដើម្បី​ធ្វើឲ្យលទ្ធផល​ប្រសើរឡើង។"
-  },
-  promptTemplate:{
-    en:"Write a [length] [type] for [audience] in a [tone] tone, for [platform], in [language].",
-    hi:"[platform] के लिए [audience] हेतु [tone] टोन में [length] [type] लिखें, भाषा [language]।",
-    km:"សរសេរ [length] [type] សម្រាប់ [audience] ជា​សំឡេង [tone] សម្រាប់ [platform] ជា​ភាសា [language]។"
-  },
-  quizKC:[
-    {id:"kc1", q:{en:"Co-creation works best when you…"}, opts:{en:["A) define the outcome","B) write a very long prompt","C) skip details"]}, key:"A"},
-    {id:"kc2", q:{en:"In the restaurant analogy, you…"}, opts:{en:["A) order the soup (outcome)","B) teach the chef the recipe","C) cut the tomatoes yourself"]}, key:"A"}
-  ],
-  quizMain:[
-    {id:"q1", q:{en:"Which detail most improves clarity?"}, opts:{en:["A) audience","B) random adjectives","C) emojis"]}, key:"A"},
-    {id:"q2", q:{en:"Why include platform?"}, opts:{en:["A) channel constraints differ","B) looks fancy","C) not needed"]}, key:"A"},
-    {id:"q3", q:{en:"‘Warm’ refers to…"}, opts:{en:["A) tone","B) format","C) language"]}, key:"A"}
-  ]
-};
-
-// Build 30-lesson directory (English unlocked). Content will hydrate from JSON.
-var LESSONS = Array.from({length:30}, (_,i)=>({
-  id:'L'+String(i+1).padStart(2,'0'),
-  track: (i<10?'Communication':i<20?'Imagery/Video':'Data/Automation'), // rough grouping
-  unlocked:true
-}));
-
-// Dynamic lesson data map; pre-seed L01
-var L_DATA = {
-  "L01": {
-    title: L1.title, intro: L1.intro, desc: L1.desc,
-    promptTemplate: L1.promptTemplate, quizKC: L1.quizKC, quizMain: L1.quizMain, type: L1.type, track: L1.track
-  }
-};
-
-// OPTIONAL: set to your JSON (Google Sheets “Publish to web” → JSON; or GitHub raw JSON)
-var LESSONS_JSON_URL = ""; // e.g., "https://<you>.github.io/<repo>/lessons.json"
-
-/* ===================== STATE, UTIL, LOGO ===================== */
-var S = {
-  user: JSON.parse(localStorage.getItem("cc_user")||"{}"),
-  progress: JSON.parse(localStorage.getItem("cc_prog")||"{}"),
-  xp: +(localStorage.getItem("cc_xp")||0)
-};
-function save(){ localStorage.setItem("cc_user",JSON.stringify(S.user)); localStorage.setItem("cc_prog",JSON.stringify(S.progress)); localStorage.setItem("cc_xp", String(S.xp)); }
-function tt(obj){
-  var lang=(S.user && S.user.lang)||'English';
-  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
-  if(obj && typeof obj==='object'){ if(obj[key]) return obj[key]; if(obj.en) return obj.en; }
-  return (typeof obj==='string')?obj:'';
-}
-function $(sel,root){ return (root||document).querySelector(sel); }
-function setXP(v){ S.xp=Math.max(0, v); save(); var el=$("#xp"); if(el) el.textContent=S.xp; }
-function addXP(n){ setXP(S.xp + n); }
-var Analytics={ log:function(evt,data){ try{ var rec={t:Date.now(),evt:evt,data:data||{}}; var arr=JSON.parse(localStorage.getItem('cc_log')||'[]'); arr.push(rec); localStorage.setItem('cc_log',JSON.stringify(arr)); if(/\bdebug=1\b/.test(location.search)) console.log('[LOG]',rec); }catch(e){} }};
-
-// Logo swap
-(function tryLoadLogo(){
+/* ===== LOGO FALLBACK ===== */
+(function(){
   var img=document.getElementById('logo-img');
   var fb =document.getElementById('logo-fallback');
   if(!img||!fb) return;
@@ -295,42 +200,151 @@ var Analytics={ log:function(evt,data){ try{ var rec={t:Date.now(),evt:evt,data:
   img.onerror=function(){ img.style.display='none'; fb.style.display='grid'; };
 })();
 
-/* ===================== NAV ===================== */
+/* ===== STATE ===== */
+var S = {
+  user: JSON.parse(localStorage.getItem("cc_user")||"{}"),
+  progress: JSON.parse(localStorage.getItem("cc_prog")||"{}")
+};
+function save(){ localStorage.setItem("cc_user",JSON.stringify(S.user)); localStorage.setItem("cc_prog",JSON.stringify(S.progress)); }
+function $(sel,root){ return (root||document).querySelector(sel); }
+
+/* ===== GOOGLE SHEETS CONFIG (your live sheet) ===== */
+var SHEET_ID = "1KYwrLUCHa8A3HoZfZCkYHWNfb_my4w1oCA9hTZNBHN0";
+var GID_LESSONS = "0";          // Lessons
+var GID_QA      = "456074176";  // QABank
+var GID_QUIZ    = "1423541361"; // Quizzes
+function csvUrl(gid){ return "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/export?format=csv&gid="+gid; }
+
+/* ===== L_DATA (filled from Sheets) ===== */
+var L_DATA = {};           // per-lesson content from Sheets
+var LESSONS = Array.from({length:30}, (_,i)=>({ id:'L'+String(i+1).padStart(2,'0') }));
+
+/* ===== CSV helpers ===== */
+async function fetchCSV(url){
+  const res = await fetch(url, {cache:'no-store'});
+  if(!res.ok) throw new Error("HTTP "+res.status+" for "+url);
+  return await res.text();
+}
+function parseCSV(text){
+  const rows=[]; let i=0, cur="", inQ=false, row=[];
+  function pushField(){ row.push(cur); cur=""; }
+  function pushRow(){ rows.push(row); row=[]; }
+  while(i<text.length){
+    const c=text[i++];
+    if(inQ){
+      if(c==='"' && text[i]==='"'){ cur+='"'; i++; }
+      else if(c==='"'){ inQ=false; }
+      else cur+=c;
+    }else{
+      if(c===','){ pushField(); }
+      else if(c==='\n'){ pushField(); pushRow(); }
+      else if(c==='"'){ inQ=true; }
+      else if(c!=='\r'){ cur+=c; }
+    }
+  }
+  if(cur.length || row.length){ pushField(); pushRow(); }
+  const hdr = rows.shift().map(h=>h.trim());
+  return rows.filter(r=>r.length).map(r=>{
+    const o={}; for(let k=0;k<hdr.length;k++){ o[hdr[k]]=(r[k]||"").trim(); } return o;
+  });
+}
+
+/* ===== Load from Google Sheets ===== */
+async function loadFromSheets(){
+  // 1) Lessons
+  const lessonsCSV = await fetchCSV(csvUrl(GID_LESSONS));
+  const lessons = parseCSV(lessonsCSV);
+  lessons.forEach(r=>{
+    const id = (r.lesson_id||"").toUpperCase(); if(!/^L\d{2}$/.test(id)) return;
+    L_DATA[id] = L_DATA[id] || {};
+    L_DATA[id].title = {
+      en: r.title_en || ("Lesson "+Number(id.slice(1))),
+      hi: r.title_hi || "",
+      km: r.title_km || ""
+    };
+    L_DATA[id].intro = { en:r.intro_en||"", hi:r.intro_hi||"", km:r.intro_km||"" };
+    L_DATA[id].desc  = { en:r.desc_en ||"", hi:r.desc_hi||"", km:r.desc_km||"" };
+    L_DATA[id].promptTemplate = { en:r.prompt_en||"", hi:r.prompt_hi||"", km:r.prompt_km||"" };
+    L_DATA[id].type  = r.type  || L_DATA[id].type  || "message";
+    L_DATA[id].track = r.track || L_DATA[id].track || "Communication";
+  });
+
+  // 2) Knowledge checks (QA_Bank)
+  const qaCSV = await fetchCSV(csvUrl(GID_QA));
+  const qas = parseCSV(qaCSV);
+  const kcByLesson = {};
+  qas.forEach(r=>{
+    const id = (r.lesson_id||"").toUpperCase(); if(!/^L\d{2}$/.test(id)) return;
+    kcByLesson[id] = kcByLesson[id] || [];
+    const opts_en = (r.opts_en||"").split(";").map(s=>s.trim()).filter(Boolean);
+    kcByLesson[id].push({
+      id: r.kc_id || ("kc"+(kcByLesson[id].length+1)),
+      q: { en:r.q_en||"", hi:r.q_hi||"", km:r.q_km||"" },
+      opts: { en:opts_en },
+      key: (r.key||"A").trim().charAt(0).toUpperCase()
+    });
+  });
+  Object.keys(kcByLesson).forEach(id=>{
+    L_DATA[id] = L_DATA[id] || {};
+    L_DATA[id].quizKC = kcByLesson[id];
+  });
+
+  // 3) Quizzes
+  const quizCSV = await fetchCSV(csvUrl(GID_QUIZ));
+  const quizzes = parseCSV(quizCSV);
+  const qmByLesson = {};
+  quizzes.forEach(r=>{
+    const id = (r.lesson_id||"").toUpperCase(); if(!/^L\d{2}$/.test(id)) return;
+    qmByLesson[id] = qmByLesson[id] || [];
+    const opts_en = (r.opts_en||"").split(";").map(s=>s.trim()).filter(Boolean);
+    qmByLesson[id].push({
+      id: r.q_id || ("q"+(qmByLesson[id].length+1)),
+      q: { en:r.q_en||"", hi:r.q_hi||"", km:r.q_km||"" },
+      opts: { en:opts_en },
+      key: (r.key||"A").trim().charAt(0).toUpperCase()
+    });
+  });
+  Object.keys(qmByLesson).forEach(id=>{
+    L_DATA[id] = L_DATA[id] || {};
+    L_DATA[id].quizMain = qmByLesson[id];
+  });
+
+  // Backfill any missing KC/Quiz with a simple default
+  var simpleKC = [
+    {id:"kc1", q:{en:"Outcome-first means…"}, opts:{en:["A) define output","B) write long prompt","C) skip details"]}, key:"A"},
+    {id:"kc2", q:{en:"Platform matters because…"}, opts:{en:["A) constraints differ","B) looks fancy","C) not needed"]}, key:"A"}
+  ];
+  var simpleQM = [
+    {id:"q1", q:{en:"‘Warm’ refers to…"}, opts:{en:["A) tone","B) format","C) language"]}, key:"A"},
+    {id:"q2", q:{en:"Add a CTA to…"}, opts:{en:["A) guide action","B) add length","C) add emojis"]}, key:"A"},
+    {id:"q3", q:{en:"Audience helps because…"}, opts:{en:["A) clarity","B) randomness","C) style only"]}, key:"A"}
+  ];
+  Object.keys(L_DATA).forEach(id=>{
+    L_DATA[id].quizKC   = L_DATA[id].quizKC   || simpleKC;
+    L_DATA[id].quizMain = L_DATA[id].quizMain || simpleQM;
+  });
+}
+
+/* ===== NAV ===== */
 function show(id){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   var v=document.getElementById("view-"+id); if(v) v.classList.add("active");
-  Analytics.log('view',{id:id});
-  var tr=$("#top-right");
-  if(tr){
+  var tr=$("#top-right"); if(tr){
     var name=S.user.name||"", ind=S.user.ind||"—", lang=(S.user.lang||"English");
     tr.textContent = name ? (name+" • "+ind+" • "+lang.toUpperCase().slice(0,2)) : "";
   }
-  syncLangSwitcher();
+  var sel=$("#lang-switch"); if(sel && S.user && S.user.lang){ sel.value=S.user.lang; }
 }
 function goto(where){
   if(where==="register") return show("register");
   if(where==="splash")   return show("splash");
   if(where==="home"){ renderHome(); return show("home"); }
   if(where==="lessons"){ renderLessons(); return show("lessons"); }
-  if(where==="lesson"){ buildLesson('L01', (S.user.lang||'English')); return show("lesson"); }
+  if(where==="lesson"){ buildLesson(nextUnlockedLessonId(), (S.user.lang||'English')); return show("lesson"); }
   if(where==="done")    return show("done");
 }
-function syncLangSwitcher(){ var sel=$("#lang-switch"); if(sel && S.user && S.user.lang){ sel.value=S.user.lang; } }
-document.addEventListener('change', function(e){
-  if(e.target && e.target.id==='lang-switch'){
-    var v = e.target.value || 'English';
-    S.user = S.user || {};
-    S.user.lang = v; save();
-    var active = document.querySelector('.view.active');
-    if(active && active.id==='view-lesson'){ // rebuild with selected language if available
-      var cur = S.progress.current || {id:'L01'};
-      buildLesson(cur.id, v); show('lesson');
-    } else if(active && active.id==='view-home'){ renderHome(); show('home'); }
-    else if(active && active.id==='view-lessons'){ renderLessons(); }
-  }
-});
 
-/* ===================== REGISTER + HOME ===================== */
+/* ===== Registration / Profile ===== */
 function saveRegistration(){
   var name=($("#reg-name").value||"").trim();
   var lang=($("#reg-lang").value||"").trim();
@@ -340,104 +354,101 @@ function saveRegistration(){
   if(!ind){ alert("Please choose your industry."); return; }
   S.user={name,lang,ind}; save(); renderHome(); show("home");
 }
+function openProfile(){
+  if(S.user){
+    var n=$("#reg-name"); if(n) n.value=S.user.name||"";
+    var l=$("#reg-lang"); if(l) l.value=S.user.lang||"English";
+    var i=$("#reg-ind");  if(i) i.value=S.user.ind ||"Other";
+  }
+  show('register');
+}
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='lang-switch'){
+    var v = e.target.value || 'English';
+    S.user = S.user || {}; S.user.lang = v; save();
+    // rebuild visible views
+    var active = document.querySelector('.view.active');
+    if(active && active.id==='view-lesson'){
+      var cur = S.progress.current || {id:nextUnlockedLessonId()};
+      buildLesson(cur.id, v); show('lesson');
+    } else if(active && active.id==='view-home'){ renderHome(); show('home'); }
+      else if(active && active.id==='view-lessons'){ renderLessons(); }
+  }
+});
+
+/* ===== Home ===== */
 function renderHome(){
   $("#home-greet").textContent="Hi, "+(S.user.name||"there")+" 👋";
   $("#home-meta").textContent="Language: "+(S.user.lang||"English")+" • Industry: "+(S.user.ind||"—");
-  var doneCount = Object.keys(S.progress||{}).filter(k=>/^L\d{2}$/.test(k)&&S.progress[k].done).length;
+  var doneCount = Object.keys(S.progress||{}).filter(k=>/^L\d{2}$/.test(k) && S.progress[k].done).length;
   $("#bar").style.width = (Math.round(doneCount/30*100))+"%";
+
+  // gate: hide Browse until L01 done
+  var nav=$("#home-nav");
+  var html = '<button class="ghost" onclick="openProfile()">Edit Profile</button>';
+  if (S.progress.L01 && S.progress.L01.done){
+    html += '<button class="ghost" onclick="goto(\'lessons\')">Browse Lessons</button>';
+  }
+  html += '<button class="primary" onclick="goto(\'lesson\')">'+ (S.progress.L01 && S.progress.L01.done ? 'Resume' : 'Start') +' Lesson 1</button>';
+  nav.innerHTML = html;
 }
 
-/* ===================== LESSONS LIST ===================== */
+/* ===== Lessons list (cards) with sequential unlock ===== */
+function nextUnlockedLessonId(){
+  for(let i=1;i<=30;i++){
+    let id = 'L'+String(i).padStart(2,'0');
+    if(!(S.progress[id] && S.progress[id].done)) return id;
+  }
+  return 'L30';
+}
 function lessonHasLanguage(lessonId, lang){
+  if (lang === 'English') return true; // always playable in English
   var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
   var base=L_DATA[lessonId];
-  if(!base) return (lessonId==='L01');
-  return !!(base.title && (base.title[key]||base.title.en));
+  return !!(base && base.title && (base.title[key] || base.title.en));
 }
 function gotoLesson(id){
   var lang=(S.user.lang||'English');
   var useLang = lessonHasLanguage(id, lang) ? lang : 'English';
-  if(!lessonHasLanguage(id, lang) && lang!=='English'){
-    alert('This lesson is not yet available in '+lang+'. Showing English version for now.');
-  }
+  if(useLang!==lang){ alert('This lesson is not yet available in '+lang+'. Showing English version.'); }
   buildLesson(id, useLang); show('lesson');
 }
 function renderLessons(){
   var host=$("#lessons-list"); if(!host) return; host.innerHTML='';
+  var nextId = nextUnlockedLessonId();
   LESSONS.forEach(L=>{
+    var id=L.id;
+    var isDone=!!(S.progress[id] && S.progress[id].done);
+    var allowed=(id===nextId) || isDone;  // only done + next
+    if(!allowed) return;
+
     var lang=(S.user.lang||'English');
-    var hasLang=lessonHasLanguage(L.id, lang);
+    var hasLang=lessonHasLanguage(id, lang);
+    var fallbackTitle='Lesson '+Number(id.slice(1));
+    var title=(L_DATA[id] && L_DATA[id].title && (L_DATA[id].title.en || fallbackTitle)) || fallbackTitle;
+    var track=(L_DATA[id] && L_DATA[id].track) || 'Track';
+
     var card=document.createElement('div'); card.className='card';
-    var ttl = (L_DATA[L.id] && L_DATA[L.id].title ? (L_DATA[L.id].title.en||("Lesson "+(+L.id.slice(1)))) : ("Lesson "+(+L.id.slice(1))));
     card.innerHTML =
       '<div class="row">'+
-        '<div><strong>'+ttl+'</strong><div class="muted">'+(L.track||'Track')+'</div></div>'+
+        '<div><div class="kicker">'+track+'</div><strong>'+title+'</strong></div>'+
         '<div class="spacer"></div>'+
         (hasLang
-          ? '<button class="primary" onclick="gotoLesson(\''+L.id+'\')">Open</button>'
-          : '<span class="pill">Not yet in '+lang+'</span> <button class="ghost" onclick="gotoLesson(\''+L.id+'\')">Open in English</button>'
+          ? '<button class="primary" onclick="gotoLesson(\''+id+'\')">'+(isDone?'Review':'Open')+'</button>'
+          : (lang==='English'
+              ? '<button class="primary" onclick="gotoLesson(\''+id+'\')">'+(isDone?'Review':'Open')+'</button>'
+              : '<span class="pill">Not in '+lang+'</span> <button class="ghost" onclick="gotoLesson(\''+id+'\')">Open in English</button>'
+            )
         )+
       '</div>';
     host.appendChild(card);
   });
 }
 
-/* ===================== LESSON PLAYER (generic) ===================== */
+/* ===== Lesson player (generic) ===== */
 var ACTIVE_LESSON=null, step=0;
-function curL(){ return ACTIVE_LESSON || L1; }
-
-function buildLesson(lessonId, lang){
-  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
-  var base=L_DATA[lessonId] || L_DATA["L01"];
-  var title=(base.title && (base.title[key]||base.title.en)) || ("Lesson "+(+lessonId.slice(1)));
-  var intro=(base.intro && (base.intro[key]||base.intro.en)) || "";
-  var desc =(base.desc  && (base.desc[key] ||base.desc.en )) || "";
-  var tpl  =(base.promptTemplate && (base.promptTemplate[key]||base.promptTemplate.en)) || L1.promptTemplate.en;
-  var qc   =base.quizKC   || L1.quizKC;
-  var qm   =base.quizMain || L1.quizMain;
-  var type =base.type || "thank-you";
-  var track=base.track||"Communication";
-
-  ACTIVE_LESSON={title:{en:title},intro:{en:intro},desc:{en:desc},promptTemplate:{en:tpl},quizKC:qc,quizMain:qm,type,track};
-
-  // header
-  $("#pill-track").textContent = (track||'Track');
-  $("#pill-lesson").textContent = lessonId;
-  $("#l-title").textContent = title;
-  $("#l-sub").textContent   = (S.user.ind||"—")+" • "+lang;
-  $("#l-desc").textContent  = (S.user.name?S.user.name+", ":"")+desc;
-  $("#badge-ind").textContent = (S.user.ind||'—');
-  $("#badge-lang").textContent = lang;
-
-  // init progress slot
-  S.progress[lessonId]=S.progress[lessonId]||{};
-  S.progress.current={id:lessonId,lang:lang,type:type}; save();
-
-  step=0; renderStep();
-}
-
-/* ===== fun: confetti ===== */
-function confettiBurst(){
-  var c=document.getElementById('confetti'); if(!c) return;
-  var ctx=c.getContext('2d'); var W=c.width=window.innerWidth, H=c.height=window.innerHeight;
-  var N=120, p=[]; for(let i=0;i<N;i++){ p.push({x:Math.random()*W,y:-20-Math.random()*H,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,sz:3+Math.random()*4,a:1}); }
-  var t=0, id;
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    p.forEach(o=>{ ctx.globalAlpha=o.a; ctx.fillStyle=['#22c55e','#38bdf8','#fde047','#a78bfa'][o.sz&3]; ctx.fillRect(o.x,o.y,o.sz,o.sz*2); o.x+=o.vx; o.y+=o.vy; o.vy*=0.99; o.a*=0.985; });
-    t++; if(t<160) id=requestAnimationFrame(draw); else ctx.clearRect(0,0,W,H);
-  }
-  draw(); setTimeout(()=>cancelAnimationFrame(id), 2500);
-}
-
-/* ===== render steps (0..9) — same flow as before, now industry-aware ===== */
-function setNextEnabled(on){
-  var n=$("#btn-next"); if(!n) return;
-  if(on){ n.disabled=false; n.style.opacity=1; n.style.cursor="pointer"; }
-  else { n.disabled=true;  n.style.opacity=.5; n.style.cursor="not-allowed"; }
-}
-function indExample(kind){
-  // simple per-industry example texts
+function curL(){ return ACTIVE_LESSON; }
+function indExample(){
   var ind=(S.user.ind||'Other');
   var map={
     "NGO":{aud:"program volunteers", platform:"WhatsApp", tone:"warm", len:"2–3 lines", format:"paragraph"},
@@ -451,21 +462,65 @@ function indExample(kind){
   };
   return map[ind] || map["Other"];
 }
+function buildLesson(lessonId, lang){
+  var key=(lang==='Hindi'?'hi':lang==='Khmer'?'km':'en');
+  var base=L_DATA[lessonId] || {
+    title:{en:'Lesson '+Number(lessonId.slice(1))},
+    intro:{en:'Outcome-first co-creation.'},
+    desc:{en:'Add audience, platform, tone, length, and format to get focused outputs.'},
+    promptTemplate:{en:'Write a [length] message for [audience] in a [tone] tone, for [platform], in [language].'},
+    quizKC:[], quizMain:[], type:'message', track:'Communication'
+  };
+
+  var title=(base.title && (base.title[key]||base.title.en)) || ('Lesson '+Number(lessonId.slice(1)));
+  var intro=(base.intro && (base.intro[key]||base.intro.en)) || '';
+  var desc =(base.desc  && (base.desc[key] ||base.desc.en )) || '';
+  var tpl  =(base.promptTemplate && (base.promptTemplate[key]||base.promptTemplate.en)) || 'Write a [length] message for [audience] in a [tone] tone, for [platform], in [language].';
+  var qc   = base.quizKC   && base.quizKC.length ? base.quizKC : [
+    {id:"kc1", q:{en:"Outcome-first means…"}, opts:{en:["A) define output","B) write long prompt","C) skip details"]}, key:"A"},
+    {id:"kc2", q:{en:"Platform matters because…"}, opts:{en:["A) constraints differ","B) looks fancy","C) not needed"]}, key:"A"}
+  ];
+  var qm   = base.quizMain && base.quizMain.length ? base.quizMain : [
+    {id:"q1", q:{en:"‘Warm’ refers to…"}, opts:{en:["A) tone","B) format","C) language"]}, key:"A"},
+    {id:"q2", q:{en:"Add a CTA to…"}, opts:{en:["A) guide action","B) add length","C) add emojis"]}, key:"A"},
+    {id:"q3", q:{en:"Audience helps because…"}, opts:{en:["A) clarity","B) randomness","C) style only"]}, key:"A"}
+  ];
+  var type = base.type || 'message';
+  var track= base.track|| 'Communication';
+
+  ACTIVE_LESSON={title:{en:title},intro:{en:intro},desc:{en:desc},promptTemplate:{en:tpl},quizKC:qc,quizMain:qm,type,track};
+  S.progress[lessonId]=S.progress[lessonId]||{};
+  S.progress.current={id:lessonId,lang:lang,type:type}; save();
+
+  $("#pill-track").textContent=track;
+  $("#pill-lesson").textContent=lessonId;
+  $("#l-title").textContent=title;
+  $("#l-sub").textContent=(S.user.ind||"—")+" • "+lang;
+  $("#l-desc").textContent=(S.user.name?S.user.name+", ":"")+desc;
+  $("#badge-ind").textContent=(S.user.ind||'—');
+  $("#badge-lang").textContent=lang;
+
+  step=0; renderStep();
+}
+
+function setNextEnabled(on){
+  var n=$("#btn-next"); if(!n) return;
+  if(on){ n.disabled=false; n.style.opacity=1; n.style.cursor="pointer"; }
+  else { n.disabled=true;  n.style.opacity=.5; n.style.cursor="not-allowed"; }
+}
+
 function renderStep(){
   var L=curL(), cid=(S.progress.current && S.progress.current.id)||'L01';
   var box=$("#steps"); box.innerHTML="";
   var nextBtn=$("#btn-next"), backBtn=$("#btn-back");
-  var crumbs=$("#crumb-step"); if(crumbs){ crumbs.textContent = (step>=0?(" › Step "+step):""); }
 
   // STEP 0 — intro
   if(step===0){
     var hasPrior=!!(S.progress[cid] && (S.progress[cid].p1||S.progress[cid].r1||S.progress[cid].aud));
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Intro</div><p>'+tt(L.intro)+'</p>'+
-      '<p class="muted">We’ll start with a quick prompt, then co-create audience, platform, tone, length, and format to reduce back-and-forths.</p></div>'+
-      '<div class="bubble you"><div class="kicker">Outcome-first mindset</div>'+
-      '<p>State the <strong>outcome</strong>, let AI ask for missing details — like ordering soup while the kitchen handles the recipe.</p></div>'+
-      (hasPrior?('<div class="bubble"><div class="kicker">Pick how to begin</div>'+
+      '<div class="card"><div class="kicker">Intro</div><p>'+L.intro.en+'</p>'+
+      '<p class="muted">We’ll start with a quick prompt, then co-create audience, platform, tone, length, and format to reduce iterations.</p></div>'+
+      (hasPrior?('<div class="card"><div class="kicker">Pick how to begin</div>'+
       '<div class="nav" style="justify-content:flex-start;gap:8px">'+
       '<button class="ghost" onclick="resumeLesson()">Resume where I left off</button>'+
       '<button class="primary" onclick="startFresh()">Start fresh</button>'+
@@ -478,7 +533,7 @@ function renderStep(){
   if(step===1){
     var prev=(S.progress[cid] && S.progress[cid].p1)||"";
     box.innerHTML =
-      '<div class="bubble you"><div class="kicker">Step 1 • Your quick prompt</div>'+
+      '<div class="card"><div class="kicker">Step 1 • Your quick prompt</div>'+
       '<textarea id="p1" placeholder="Write your one-line prompt here (no trigger)…">'+prev+'</textarea>'+
       '<div class="nav" style="justify-content:flex-start;gap:8px">'+
       '<button class="ghost" onclick="copyText(\'p1\')">Copy</button>'+
@@ -491,22 +546,22 @@ function renderStep(){
   if(step===2){
     var prevR1=(S.progress[cid] && S.progress[cid].r1)||"";
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Step 2 • Paste AI response</div>'+
+      '<div class="card"><div class="kicker">Step 2 • Paste AI response</div>'+
       '<textarea id="r1" placeholder="Paste ChatGPT’s response here…">'+prevR1+'</textarea>'+
-      '<div class="bubble" style="margin-top:10px"><div class="kicker">Co-Creation Insight</div>'+
-      '<p>Why might this feel generic? Without audience, platform, tone, length and format, AI guesses. We’ll add these next through a short conversation.</p>'+
-      '</div></div>';
+      '<div class="kicker" style="margin-top:10px">Why it may feel generic</div>'+
+      '<p class="muted">Without audience, platform, tone, length and format, AI guesses. We’ll add these next through a short conversation.</p>'+
+      '</div>';
     if(nextBtn) nextBtn.textContent="Next →";
   }
 
-  // STEP 3 — conversational Q&A (pre-fill by industry for speed)
+  // STEP 3 — conversational Q&A
   if(step===3){
     var ex=indExample();
     S.progress[cid]=S.progress[cid]||{};
     var a=(S.progress[cid].aud||ex.aud), pf=(S.progress[cid].platform||ex.platform), t=(S.progress[cid].tone||ex.tone),
         l=(S.progress[cid].len||ex.len), f=(S.progress[cid].format||ex.format), lang=(S.progress[cid].lang||S.user.lang||"English");
     box.innerHTML =
-      '<div class="bubble you"><div class="kicker">Step 3 • Co-create details</div>'+
+      '<div class="card"><div class="kicker">Step 3 • Co-create details</div>'+
       '<label>Who is the audience?</label><input id="aud" placeholder="e.g., '+ex.aud+'" value="'+a+'">'+
       '<label style="margin-top:8px">Where will you publish this? (platform)</label><input id="platform" placeholder="e.g., '+ex.platform+'" value="'+pf+'">'+
       '<label style="margin-top:8px">What tone should it feel like?</label><input id="tone" placeholder="e.g., '+ex.tone+'" value="'+t+'">'+
@@ -517,14 +572,14 @@ function renderStep(){
     if(nextBtn) nextBtn.textContent="Generate improved prompt →";
   }
 
-  // STEP 4 — improved prompt + channel guidance
+  // STEP 4 — improved prompt
   if(step===4){
-    var tpl = tt(L.promptTemplate);
+    var tpl = L.promptTemplate.en || 'Write a [length] message for [audience] in a [tone] tone, for [platform], in [language].';
     var a2=S.progress[cid].aud||"your audience";
     var t2=S.progress[cid].tone||"warm";
     var l2=S.progress[cid].len||"2–3 lines";
     var f2=S.progress[cid].format||"paragraph";
-    var ty=S.progress.current.type||"thank-you";
+    var ty=S.progress.current.type||"message";
     var lang2=S.progress[cid].lang||"English";
     var pf2=S.progress[cid].platform||"Email";
 
@@ -532,18 +587,21 @@ function renderStep(){
                   .replace("[audience]",a2).replace("[tone]",t2)
                   .replace("[platform]",pf2).replace("[language]",lang2);
 
-    var p=(pf2||"").toLowerCase();
-    var channelGuide = (p.indexOf("email")>-1) ? " Add: Subject (5–7 words), salutation, short body, signature, one clear CTA link."
-                      : (p.indexOf("whatsapp")>-1||p.indexOf("telegram")>-1) ? " Use short lines + 2–3 emojis, one clear CTA (👉 Join here: [link]), under ~80 words."
-                      : (p.indexOf("instagram")>-1) ? " First-line headline, short caption (≤100 words), 3–5 hashtags."
-                      : (p.indexOf("poster")>-1) ? " Striking headline, 1–2 support lines, compact CTA; minimal text."
-                      : " Keep it purpose-fit for the chosen platform, with one clear CTA.";
-    var improvedPrompt = core + channelGuide + (f2?(" Use the "+f2+" format."):"");
+    var channelGuide = (function(p){
+      p=(p||"").toLowerCase();
+      if(p.includes("email")) return " Add: subject, salutation, short body, signature, one clear CTA link.";
+      if(p.includes("whatsapp")||p.includes("telegram")) return " Use short lines + 2–3 emojis, one clear CTA (👉 Join here: [link]), under ~80 words.";
+      if(p.includes("instagram")) return " First-line hook, ≤100 words, 3–5 hashtags.";
+      if(p.includes("poster")) return " Bold headline, 1–2 support lines, compact CTA; minimal text.";
+      return " Keep it purpose-fit for the chosen platform, with one clear CTA.";
+    })(pf2);
 
+    var improvedPrompt = core + channelGuide + (f2?(" Use the "+f2+" format."):"");
     var r2Prev=(S.progress[cid].r2||"");
+
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Step 4 • Improved prompt</div>'+
-      '<div class="bubble mono" id="improved">'+improvedPrompt+'</div>'+
+      '<div class="card"><div class="kicker">Step 4 • Improved prompt</div>'+
+      '<div class="mono" id="improved">'+improvedPrompt+'</div>'+
       '<div class="nav" style="justify-content:flex-start;gap:8px">'+
       '<button class="ghost" onclick="copyImproved()">Copy prompt</button>'+
       '<a class="ghost" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer" style="padding:10px 14px;border:1px solid var(--border);border-radius:12px">Open ChatGPT ↗</a>'+
@@ -552,7 +610,7 @@ function renderStep(){
     if(nextBtn) nextBtn.textContent="Compare →";
   }
 
-  // STEP 5 — comparison + time saved
+  // STEP 5 — comparison
   if(step===5){
     var p1=(S.progress[cid].p1||"");
     var r1=(S.progress[cid].r1||"");
@@ -573,33 +631,32 @@ function renderStep(){
     ].map(o=>"<li>"+(o.ok?"✅":"⚠️")+" "+o.k+"</li>").join("");
 
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Step 5 • Comparison</div>'+
+      '<div class="card"><div class="kicker">Step 5 • Comparison</div>'+
       '<div class="grid2"><div><strong>Your initial prompt</strong><div class="mono">'+(p1||'—')+'</div></div>'+
       '<div><strong>Improved prompt</strong><div class="mono">'+(S.progress[cid].improved||$("#improved")?.textContent||'—')+'</div></div></div>'+
       '<div class="grid2" style="margin-top:8px"><div><strong>Initial response</strong><div class="mono">'+(r1||'—')+'</div></div>'+
       '<div><strong>Improved response</strong><div class="mono">'+(r2||'—')+'</div></div></div>'+
-      '<div class="bubble" style="margin-top:10px"><div class="kicker">Why the improved version is better</div>'+
+      '<div class="kicker" style="margin-top:10px">Why the improved version is better</div>'+
       '<ul class="muted" style="margin-top:6px">'+clarity+'</ul>'+
-      '<p class="muted">Word count — initial: '+c1+', improved: '+c2+'. Better fit-for-platform and clearer outcome usually reduce iterations.</p>'+
-      '<div class="grid2">'+
+      '<div class="grid2" style="margin-top:6px">'+
       '<div><label># of back-and-forths initially</label><input id="iter1" type="number" min="0" value="'+iter1+'"></div>'+
       '<div><label># after improved prompt</label><input id="iter2" type="number" min="0" value="'+iter2+'"></div>'+
       '<div><label>Minutes per iteration (avg)</label><input id="minsPerIter" type="number" min="1" value="'+mins+'"></div>'+
       '</div>'+
       '<p class="muted" id="saveMsg">Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load.</p>'+
       '<div class="nav" style="justify-content:flex-start"><button class="ghost" onclick="recalcSaved()">Recalculate</button></div>'+
-      '</div></div>';
+      '</div>';
     if(nextBtn) nextBtn.textContent="Knowledge Check →";
   }
 
-  // STEP 6 — knowledge check (2 Qs)
+  // STEP 6 — knowledge check
   if(step===6){
-    var kc=L.quizKC, s=S.progress[cid]||{}; var html='<div class="bubble"><div class="kicker">Step 6 • Knowledge Check</div>';
+    var kc=L.quizKC, s=S.progress[cid]||{}; var html='<div class="card"><div class="kicker">Step 6 • Knowledge Check</div>';
     for(var i=0;i<kc.length;i++){
       var q=kc[i], chosen=s["kc_"+q.id]||"", exp=s["kc_"+q.id]?( s["kc_ok_"+q.id] ? '<span class="ok">✓ Correct</span>' : '<span class="err">✗ Try again</span>'):'';
-      html+='<div class="bubble"><p><strong>Q'+(i+1)+'.</strong> '+tt(q.q)+'</p><div class="answers">';
+      html+='<div><p><strong>Q'+(i+1)+'.</strong> '+(q.q.en||'')+'</p><div class="answers">';
       var opts=q.opts.en; for(var j=0;j<opts.length;j++){ var o=opts[j]; html+='<label><input type="radio" name="'+q.id+'" value="'+o+'" '+(chosen===o?'checked':'')+'> <span>'+o+'</span></label>'; }
-      html+='</div><div id="exp_'+q.id+'" class="muted">'+exp+'</div></div>';
+      html+='</div><div id="exp_'+q.id+'" class="muted">'+exp+'</div><hr style="border:0;border-top:1px solid var(--border);margin:10px 0"/></div>';
     }
     html+='</div>'; box.innerHTML=html;
     if(nextBtn) nextBtn.textContent="Quiz →"; setNextEnabled(passedKC());
@@ -615,14 +672,14 @@ function renderStep(){
     });
   }
 
-  // STEP 7 — quiz (3 Qs)
+  // STEP 7 — quiz
   if(step===7){
-    var qs=L.quizMain, s2=S.progress[cid]||{}; var html2='<div class="bubble"><div class="kicker">Step 7 • Quiz</div>';
+    var qs=L.quizMain, s2=S.progress[cid]||{}; var html2='<div class="card"><div class="kicker">Step 7 • Quiz</div>';
     for(var i2=0;i2<qs.length;i2++){
       var q2=qs[i2], chosen2=s2["quiz_"+q2.id]||"", exp2=s2["quiz_"+q2.id] ? ( (chosen2.charAt(0)===q2.key)?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Incorrect</span>'):'';
-      html2+='<div class="bubble"><p><strong>Q'+(i2+1)+'.</strong> '+tt(q2.q)+'</p><div class="answers">';
+      html2+='<div><p><strong>Q'+(i2+1)+'.</strong> '+(q2.q.en||'')+'</p><div class="answers">';
       var opts2=q2.opts.en; for(var j2=0;j2<opts2.length;j2++){ var o2=opts2[j2]; html2+='<label><input type="radio" name="'+q2.id+'" value="'+o2+'" '+(chosen2===o2?'checked':'')+'> <span>'+o2+'</span></label>'; }
-      html2+='</div><div id="qexp_'+q2.id+'" class="muted">'+exp2+'</div></div>';
+      html2+='</div><div id="qexp_'+q2.id+'" class="muted">'+exp2+'</div><hr style="border:0;border-top:1px solid var(--border);margin:10px 0"/></div>';
     }
     html2+='<div class="nav" style="justify-content:flex-start"><button class="ghost" onclick="gradeQuiz()">Grade quiz</button><span id="quizScore" class="muted" style="margin-left:10px"></span></div></div>';
     box.innerHTML=html2; if(nextBtn) nextBtn.textContent="Home Assignment →";
@@ -632,99 +689,57 @@ function renderStep(){
   if(step===8){
     var pv=(S.progress[cid].assign||"");
     box.innerHTML =
-      '<div class="bubble you"><div class="kicker">Step 8 • Home Assignment</div>'+
-      '<p>Create a 2–3 line <strong>'+(S.progress.current.type||'thank-you')+'</strong> for <em>'+(S.progress[cid].aud||'your audience')+
-      '</em> in a <em>'+(S.progress[cid].tone||'warm')+'</em> tone for <strong>'+(S.progress[cid].platform||'your platform')+
-      '</strong>. Use the <em>'+(S.progress[cid].format||'paragraph')+'</em> format. Paste your best version below.</p>'+
+      '<div class="card"><div class="kicker">Step 8 • Home Assignment</div>'+
+      '<p>Create a 2–3 line <strong>'+(S.progress.current.type||'message')+
+      '</strong> for <em>'+(S.progress[cid].aud||'your audience')+
+      '</em> in a <em>'+(S.progress[cid].tone||'warm')+
+      '</em> tone for <strong>'+(S.progress[cid].platform||'your platform')+
+      '</strong>. Use the <em>'+(S.progress[cid].format||'paragraph')+
+      '</em> format. Paste your best version below.</p>'+
       '<textarea id="assign" placeholder="Paste your final version here…">'+pv+'</textarea>'+
-      '<div class="muted" style="margin-top:6px">Tip: Add one clear CTA (join, contact, register, like/follow). For chat platforms, include a link with 👉</div>'+
+      '<div class="muted" style="margin-top:6px">Tip: Add one clear CTA (join, contact, register, like/follow). For chat platforms, include 👉 link.</div>'+
       '</div>';
     if(nextBtn) nextBtn.textContent="Wrap-up →";
   }
 
-  // STEP 9 — wrap-up + XP + confetti
+  // STEP 9 — wrap-up
   if(step===9){
     box.innerHTML =
-      '<div class="bubble"><div class="kicker">Step 9 • Wrap-up</div>'+
+      '<div class="card"><div class="kicker">Step 9 • Wrap-up</div>'+
       '<p>Great job, '+(S.user.name||'there')+'! You experienced how outcome-first details improve quality and reduce iterations—AI handles the “recipe”, you enjoy the “soup”.</p>'+
       '<ul class="muted"><li>Saved time + reduced mental load.</li>'+
       '<li><strong>Real life tip:</strong> In ChatGPT, prefix your prompt with <code>Co-Create:</code>, <code>Co-Pilot:</code>, or <code>Help me:</code> so it asks clarifiers before drafting.</li>'+
-      '<li>Next: choose another lesson from the Lessons page.</li></ul></div>';
-    if(nextBtn) nextBtn.textContent="Celebrate →";
+      '<li>Next: pick another lesson from Lessons.</li></ul></div>';
+    if($("#btn-next")) $("#btn-next").textContent="Celebrate →";
   }
 }
 
-/* ===================== STEP ACTIONS ===================== */
+/* ===== Step actions ===== */
 function startFresh(){ var cid=(S.progress.current&&S.progress.current.id)||'L01'; S.progress[cid]={type:S.progress.current.type}; save(); step=1; renderStep(); }
 function resumeLesson(){ step=1; renderStep(); }
-function copyText(id){ var t=($("#"+id).value||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Copied!"),()=>alert("Copied. If not, long-press to copy.")); } else { alert("Long-press to copy."); } }
-function copyImproved(){ var t=($("#improved")?.textContent||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Improved prompt copied!"),()=>alert("Copied. If not, long-press to copy.")); } else { alert("Long-press to copy."); } }
+function copyText(id){ var t=($("#"+id).value||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Copied!"),()=>alert("Copied. If not, long-press.")); } else { alert("Long-press to copy."); } }
+function copyImproved(){ var t=($("#improved")?.textContent||""); if(!t){ alert("Nothing to copy."); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert("Improved prompt copied!"),()=>alert("Copied. If not, long-press.")); } else { alert("Long-press to copy."); } }
 function passedKC(){ var L=curL(), cid=(S.progress.current&&S.progress.current.id)||'L01'; for(var i=0;i<L.quizKC.length;i++){ if(!(S.progress[cid]["kc_ok_"+L.quizKC[i].id]===true)) return false; } return true; }
 function gradeQuiz(){ var L=curL(), cid=(S.progress.current&&S.progress.current.id)||'L01'; var score=0,total=L.quizMain.length; for(var i=0;i<L.quizMain.length;i++){ var q=L.quizMain[i], el=document.querySelector('input[name="'+q.id+'"]:checked'); var chosen=el?el.value:""; if(chosen){ S.progress[cid]["quiz_"+q.id]=chosen; if(chosen.charAt(0)===q.key) score++; var expEl=$("#qexp_"+q.id); if(expEl){ expEl.innerHTML=(chosen.charAt(0)===q.key)?'<span class="ok">✓ Correct</span>':'<span class="err">✗ Incorrect</span>'; } } } save(); var scoreEl=$("#quizScore"); if(scoreEl){ scoreEl.textContent="Score: "+score+"/"+total; } }
-
-/* recalc saved time */
 function recalcSaved(){ var cid=(S.progress.current&&S.progress.current.id)||'L01'; var i1=+$("#iter1").value||0, i2=+$("#iter2").value||0, m=+$("#minsPerIter").value||1; var saved=Math.max(0,(i1-i2))*m; S.progress[cid].iter1=i1; S.progress[cid].iter2=i2; S.progress[cid].minsPerIter=m; save(); $("#saveMsg").innerHTML='Estimated time saved: <strong>'+saved+'</strong> minutes + reduced mental load.'; }
 
-/* next/back */
-function nextStep(){
-  var cid=(S.progress.current&&S.progress.current.id)||'L01';
-  if(step===1){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].p1=$("#p1").value; save(); }
-  if(step===2){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].r1=$("#r1").value; save(); }
-  if(step===3){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].aud=$("#aud").value; S.progress[cid].platform=$("#platform").value; S.progress[cid].tone=$("#tone").value; S.progress[cid].len=$("#len").value; S.progress[cid].format=$("#format").value; S.progress[cid].lang=$("#lang").value || (S.user.lang||"English"); save(); }
-  if(step===4){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].improved=$("#improved").textContent; S.progress[cid].r2=$("#r2").value; save(); }
-  if(step===8){ S.progress[cid]=S.progress[cid]||{}; S.progress[cid].assign=$("#assign").value; save(); }
-  if(step===9){
-    S.progress[cid]=S.progress[cid]||{}; if(!S.progress[cid].done){ S.progress[cid].done=true; addXP(10); confettiBurst(); Analytics.log('lesson_complete',{lesson:cid}); } save();
-    renderDone(); show('done'); return;
-  }
-  Analytics.log('step_next',{lesson:cid,step:step});
-  step++; renderStep();
-}
-function prevStep(){ if(step>0){ step--; renderStep(); } }
-function renderDone(){ $("#done-title").textContent="Great work, "+(S.user.name||"there")+"!"; $("#done-msg").textContent="Lesson complete. Your XP increased by 10 ⭐"; }
-
-/* ===================== DATA LOADER (optional JSON) ===================== */
-function awaitIfPromise(x){ if(x && typeof x.then==='function') x.then(()=>{}).catch(()=>{}); }
-async function loadLessonsFromURL(){
-  if(!LESSONS_JSON_URL) return;
-  try{
-    var res = await fetch(LESSONS_JSON_URL, {cache:'no-store'});
-    if(!res.ok) throw new Error(res.status);
-    var data = await res.json();
-    Object.assign(L_DATA, data);
-    Analytics.log('data_loaded', {count:Object.keys(L_DATA).length});
-  }catch(e){
-    console.warn('LESSONS_JSON_URL load failed', e);
-    Analytics.log('data_error', {err:String(e)});
-  }
-}
-
-/* ===================== ROUTER + BOOT ===================== */
-function attachStartBtn(){
-  var btn=document.getElementById("btn-start"); if(btn){ btn.onclick=function(e){ e.preventDefault(); goto('register'); return false; }; }
-  var link=document.getElementById("link-start"); if(link){ link.onclick=function(){ location.hash="#register"; }; }
-}
-document.addEventListener("DOMContentLoaded", attachStartBtn);
-window.addEventListener("load", attachStartBtn);
-function routeFromHash(){
-  var h=(location.hash||"").replace(/^#/,"");
-  if(!h) return;
-  if(h==="register") goto("register");
-  else if(h==="home") goto("home");
-  else if(h==="lessons") goto("lessons");
-  else if(h==="lesson") goto("lesson");
-  else if(h==="done") goto("done");
-}
-window.addEventListener("hashchange", routeFromHash);
-
+/* ===== Boot ===== */
 (async function boot(){
-  if(/\breset=1\b/.test(location.search)){ localStorage.removeItem('cc_user'); localStorage.removeItem('cc_prog'); localStorage.removeItem('cc_xp'); }
-  setXP(S.xp||0);
-  awaitIfPromise(loadLessonsFromURL());
+  if(/\breset=1\b/.test(location.search)){
+    localStorage.removeItem('cc_user');
+    localStorage.removeItem('cc_prog');
+  }
+
+  // Load your Google Sheet data first
+  try{
+    await loadFromSheets();
+  }catch(e){
+    console.error("Sheet load failed:", e);
+    alert("Could not load lessons from Google Sheets. Please check sharing (Anyone with link: Viewer).");
+  }
+
   if(S.user && S.user.name){ renderHome(); show('home'); } else { show('splash'); }
-  routeFromHash();
 })();
 </script>
-
 </body>
 </html>
