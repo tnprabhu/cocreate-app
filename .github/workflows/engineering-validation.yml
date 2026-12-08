@@ -11,42 +11,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - name: Parse the application script
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          import subprocess
-
-          class InlineScripts(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.sources = []
-                  self.inside = False
-
-              def handle_starttag(self, tag, attributes):
-                  if tag == 'script' and 'src' not in dict(attributes):
-                      self.inside = True
-
-              def handle_endtag(self, tag):
-                  if tag == 'script':
-                      self.inside = False
-
-              def handle_data(self, data):
-                  if self.inside and data.strip():
-                      self.sources.append(data)
-
-          parser = InlineScripts()
-          parser.feed(Path('index.html').read_text(encoding='utf-8'))
-          if not parser.sources:
-              raise SystemExit('No inline application scripts found')
-          for source in parser.sources:
-              subprocess.run(['node', '--check'], input=source, text=True, check=True)
-          PY
+    uses: ./.github/workflows/reusable-validation.yml
+    with:
+      profile: static-html
