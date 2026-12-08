@@ -1,0 +1,16 @@
+name: Engineering validation
+on:
+  push:
+    branches: [main, engineering/validation-pilot-20261208]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: engineering-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    uses: ./.github/workflows/reusable-validation.yml
+    with:
+      profile: static-html
